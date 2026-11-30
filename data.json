@@ -158,7 +158,8 @@
       "08 FEB 2026 PYQ",
       "DEC 2024",
       "JULY 2024",
-      "JANUARY 2024"
+      "JANUARY 2024",
+      "AUGUST 2023"
     ]
   },
   "contents": {
@@ -650,6 +651,15 @@
         "type": "Quiz",
         "title": "JANUARY 2024",
         "content": "CTET JANUARY 2024.html",
+        "fileName": ""
+      }
+    ],
+    "CTET_CTET PAPER 1 PYQ_AUGUST 2023": [
+      {
+        "id": 1796053552014,
+        "type": "Quiz",
+        "title": "AUGUST 2023",
+        "content": "CTET PAPER 1 AUGUST 2023.html",
         "fileName": ""
       }
     ]
