@@ -155,7 +155,8 @@
     "Learning English_Children english": [],
     "CTET_CTET PAPER 1 PYQ": [
       "07 FEB 2026 PYQ",
-      "08 FEB 2026 PYQ"
+      "08 FEB 2026 PYQ",
+      "DEC 2024"
     ]
   },
   "contents": {
@@ -620,6 +621,15 @@
         "type": "Quiz",
         "title": "08 FEB 2026",
         "content": "CTET 08 FEB 2026.html",
+        "fileName": ""
+      }
+    ],
+    "CTET_CTET PAPER 1 PYQ_DEC 2024": [
+      {
+        "id": 1796047134546,
+        "type": "Quiz",
+        "title": "December 2024",
+        "content": "CTET DEC 2024.html",
         "fileName": ""
       }
     ]
