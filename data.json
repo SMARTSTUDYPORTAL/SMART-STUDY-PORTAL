@@ -16,7 +16,8 @@
     "Current affairs",
     "Lucent",
     "आधुनिक भारत",
-    "Learning English"
+    "Learning English",
+    "CTET"
   ],
   "subjects": {
     "Class 1": [],
@@ -74,6 +75,9 @@
     "Learning English": [
       "Phonics",
       "Children english"
+    ],
+    "CTET": [
+      "CTET PAPER 1 PYQ"
     ]
   },
   "chapters": {
@@ -148,7 +152,10 @@
       "1857 की क्रांति ( MODERN HISTORY)"
     ],
     "Learning English_Phonics": [],
-    "Learning English_Children english": []
+    "Learning English_Children english": [],
+    "CTET_CTET PAPER 1 PYQ": [
+      "07 FEB 2026 PYQ"
+    ]
   },
   "contents": {
     "Class 6_Science_1": [
@@ -594,6 +601,15 @@
         "type": "Quiz",
         "title": "1857 की क्रांति",
         "content": "1857काविद्रोह.html",
+        "fileName": ""
+      }
+    ],
+    "CTET_CTET PAPER 1 PYQ_07 FEB 2026 PYQ": [
+      {
+        "id": 1796043760748,
+        "type": "Quiz",
+        "title": "07 FEB 2026",
+        "content": "CTET 07 FEB 2026.html",
         "fileName": ""
       }
     ]
