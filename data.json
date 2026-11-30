@@ -159,7 +159,8 @@
       "DEC 2024",
       "JULY 2024",
       "JANUARY 2024",
-      "AUGUST 2023"
+      "AUGUST 2023",
+      "JANUARY 2021"
     ]
   },
   "contents": {
@@ -660,6 +661,15 @@
         "type": "Quiz",
         "title": "AUGUST 2023",
         "content": "CTET PAPER 1 AUGUST 2023.html",
+        "fileName": ""
+      }
+    ],
+    "CTET_CTET PAPER 1 PYQ_JANUARY 2021": [
+      {
+        "id": 1796054574764,
+        "type": "Quiz",
+        "title": "JANUARY 2021",
+        "content": "CTET PAPER 1 JANUARY 2021.html",
         "fileName": ""
       }
     ]
