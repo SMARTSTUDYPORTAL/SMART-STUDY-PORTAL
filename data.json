@@ -154,7 +154,8 @@
     "Learning English_Phonics": [],
     "Learning English_Children english": [],
     "CTET_CTET PAPER 1 PYQ": [
-      "07 FEB 2026 PYQ"
+      "07 FEB 2026 PYQ",
+      "08 FEB 2026 PYQ"
     ]
   },
   "contents": {
@@ -610,6 +611,15 @@
         "type": "Quiz",
         "title": "07 FEB 2026",
         "content": "CTET 07 FEB 2026.html",
+        "fileName": ""
+      }
+    ],
+    "CTET_CTET PAPER 1 PYQ_08 FEB 2026 PYQ": [
+      {
+        "id": 1796045764162,
+        "type": "Quiz",
+        "title": "08 FEB 2026",
+        "content": "CTET 08 FEB 2026.html",
         "fileName": ""
       }
     ]
