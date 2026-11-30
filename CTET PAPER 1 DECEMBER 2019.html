@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTET Paper-I (ATA-19-I | Code-A) — 150-Question CBT Mock Test</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #2563eb;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --green: #16a34a;
+    --red: #dc2626;
+    --purple: #7e22ce;
+    --amber: #d97706;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.55; }
+
+  /* Start Screen */
+  .start-wrap { max-width: 820px; margin: 24px auto; padding: 16px; }
+  .start-card { background: var(--card); border-radius: 14px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 10px 25px rgba(15,23,42,0.08); }
+  .start-header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: white; padding: 22px 24px; }
+  .start-header h1 { font-size: 1.35rem; margin-bottom: 6px; }
+  .start-header p { font-size: 0.9rem; color: #cbd5e1; }
+  .start-body { padding: 22px 24px; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .info-pill { background: #f8fafc; border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; }
+  .info-pill span { display: block; font-size: 0.78rem; color: var(--muted); }
+  .info-pill strong { font-size: 0.98rem; color: var(--primary); }
+  .inst-list { background: #eff6ff; border-left: 4px solid var(--primary-light); padding: 14px 18px; border-radius: 8px; margin-bottom: 18px; }
+  .inst-list h3 { font-size: 1rem; margin-bottom: 8px; color: var(--primary); }
+  .inst-list ul { padding-left: 18px; font-size: 0.9rem; color: #1e293b; }
+  .inst-list li { margin-bottom: 5px; }
+  .cand-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
+  .cand-input { flex: 1; min-width: 220px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
+  .btn-start { width: 100%; padding: 14px; background: var(--green); color: white; border: none; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+  .btn-start:hover { background: #15803d; }
+
+  /* CBT Top Bar */
+  .cbt-topbar { background: #0f172a; color: white; padding: 10px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 100; }
+  .exam-brand h2 { font-size: 1rem; font-weight: 700; }
+  .exam-brand small { color: #94a3b8; font-size: 0.78rem; }
+  .topbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .lang-select { padding: 7px 10px; border-radius: 7px; border: 1px solid #475569; background: #1e293b; color: white; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+  .timer-box { background: #dc2626; padding: 7px 12px; border-radius: 7px; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.5px; }
+  .btn-submit-top { background: #f59e0b; color: #0f172a; border: none; padding: 8px 14px; border-radius: 7px; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
+  .btn-submit-top:hover { background: #d97706; color: white; }
+
+  /* Section Tabs */
+  .sec-bar { background: white; border-bottom: 1px solid var(--border); padding: 8px 14px; display: flex; overflow-x: auto; gap: 8px; }
+  .sec-tab { padding: 8px 13px; border-radius: 20px; border: 1px solid var(--border); background: #f8fafc; font-size: 0.84rem; font-weight: 700; color: #334155; cursor: pointer; white-space: nowrap; }
+  .sec-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+  /* Main Layout */
+  .cbt-main { max-width: 1240px; margin: 14px auto; padding: 0 12px; display: grid; grid-template-columns: 1fr 310px; gap: 14px; align-items: start; }
+  @media (max-width: 880px) { .cbt-main { grid-template-columns: 1fr; } }
+
+  .q-panel { background: white; border-radius: 10px; border: 1px solid var(--border); padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .q-header-strip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+  .q-num-badge { background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.84rem; }
+  .q-marks-badge { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+  /* Passage Box */
+  .passage-wrap { margin-bottom: 14px; border: 1px solid #93c5fd; border-radius: 8px; background: #f8fafc; overflow: hidden; }
+  .passage-toggle { width: 100%; background: #eff6ff; border: none; padding: 9px 12px; text-align: left; font-weight: 700; font-size: 0.86rem; color: #1e3a8a; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .passage-content { padding: 12px 14px; font-size: 0.94rem; white-space: pre-line; max-height: 230px; overflow-y: auto; border-top: 1px solid #dbeafe; color: #1e293b; }
+
+  /* Question & Options */
+  .q-text { font-size: 1.03rem; font-weight: 600; margin-bottom: 14px; white-space: pre-line; color: #0f172a; }
+  .q-text .en-sub { display: block; font-weight: 500; color: #334155; font-size: 0.95rem; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
+  .data-tbl { border-collapse: collapse; margin: 8px 0 14px 0; width: 100%; max-width: 520px; font-size: 0.88rem; }
+  .data-tbl th, .data-tbl td { border: 1px solid #94a3b8; padding: 6px 10px; text-align: left; }
+  .data-tbl th { background: #f1f5f9; }
+
+  .opts-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-item { display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer; transition: 0.15s; background: white; }
+  .opt-item:hover { border-color: var(--primary-light); background: #f8fafc; }
+  .opt-item.selected { border-color: var(--primary-light); background: #eff6ff; font-weight: 600; }
+  .opt-item input { margin-top: 4px; transform: scale(1.15); }
+  .opt-en-sub { display: block; font-size: 0.88rem; color: #475569; font-weight: 400; margin-top: 2px; }
+
+  .q-footer-btns { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+  .btn-act { padding: 10px 13px; border-radius: 8px; border: none; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+  .btn-prev { background: #e2e8f0; color: #1e293b; }
+  .btn-review { background: var(--purple); color: white; }
+  .btn-clear { background: #f8fafc; color: #475569; border: 1px solid var(--border); }
+  .btn-save { background: var(--primary); color: white; }
+
+  /* Right Palette */
+  .palette-box { background: white; border-radius: 10px; border: 1px solid var(--border); padding: 14px; }
+  .pal-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.78rem; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+  .leg-cell { display: flex; align-items: center; gap: 6px; }
+  .sw { width: 16px; height: 16px; border-radius: 4px; display: inline-block; flex-shrink: 0; }
+  .pal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+  .p-num { height: 35px; border-radius: 6px; border: 1px solid #cbd5e1; font-weight: 700; font-size: 0.84rem; cursor: pointer; background: #f8fafc; color: #334155; position: relative; }
+  .p-num.active-q { outline: 2.5px solid #0f172a; outline-offset: 1px; }
+  .p-num.answered { background: var(--green); color: white; border-color: var(--green); }
+  .p-num.not-answered { background: var(--red); color: white; border-color: var(--red); }
+  .p-num.review { background: var(--purple); color: white; border-color: var(--purple); border-radius: 50%; }
+  .p-num.ans-review { background: var(--purple); color: white; border-color: var(--purple); border-radius: 50%; }
+  .p-num.ans-review::after { content: ''; position: absolute; bottom: 1px; right: 1px; width: 8px; height: 8px; background: #22c55e; border-radius: 50%; border: 1px solid white; }
+
+  /* Result Screen */
+  .res-wrap { max-width: 1040px; margin: 18px auto; padding: 0 12px; }
+  .res-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 20px; margin-bottom: 16px; }
+  .res-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 16px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .kpi-box { padding: 14px; border-radius: 8px; text-align: center; background: #f8fafc; border: 1px solid var(--border); }
+  .kpi-box .big { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+  .kpi-box .lbl { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+  .res-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 14px; }
+  .res-table th { background: var(--primary); color: white; padding: 10px; text-align: left; }
+  .res-table td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .sol-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 12px; background: white; }
+  .sol-opt { padding: 7px 11px; border-radius: 6px; margin-top: 6px; font-size: 0.92rem; border: 1px solid #e2e8f0; }
+  .sol-opt.corr { background: #dcfce7; border-color: #16a34a; font-weight: 700; color: #14532d; }
+  .sol-opt.wrg { background: #fee2e2; border-color: #dc2626; font-weight: 700; color: #7f1d1d; }
+  .sol-exp { margin-top: 10px; background: #f0fdf4; border-left: 4px solid #16a34a; padding: 9px 12px; border-radius: 6px; font-size: 0.9rem; }
+
+  /* Custom Modal */
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+  .modal-box { background: white; border-radius: 12px; max-width: 420px; width: 100%; padding: 20px; }
+  .modal-box h3 { margin-bottom: 8px; }
+  .modal-box p { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.master-rank-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}.master-rank-print{background:#2563eb;color:#fff;border:0;border-radius:7px;padding:9px 13px;font-weight:700;cursor:pointer}.master-rank-print:hover{background:#1d4ed8}
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. START SCREEN ==================== -->
+<div id="startScreen" class="start-wrap">
+  <div class="start-card">
+    <div class="start-header">
+      <h1>CTET Paper-I (ATA-19-I | Code-A) — Computer-Based Test (CBT)</h1>
+      <p>केंद्रीय शिक्षक पात्रता परीक्षा (कक्षा I–V) | पूर्ण 150-प्रश्नों का वास्तविक परीक्षा अभ्यास</p>
+    </div>
+    <div class="start-body">
+      <div class="info-grid">
+        <div class="info-pill"><span>कुल प्रश्न</span><strong>150 प्रश्न (150 अंक)</strong></div>
+        <div class="info-pill"><span>समयावधि</span><strong>150 मिनट (2½ घंटे)</strong></div>
+        <div class="info-pill"><span>भाषा-I (Q. 91–120)</span><strong>हिन्दी (Hindi)</strong></div>
+        <div class="info-pill"><span>भाषा-II (Q. 121–150)</span><strong>संस्कृत (Sanskrit)</strong></div>
+      </div>
+
+      <div class="inst-list">
+        <h3>परीक्षार्थियों के लिए महत्त्वपूर्ण निर्देश:</h3>
+        <ul>
+          <li>इस परीक्षा में कुल 5 भाग हैं: <strong>बाल विकास (1–30), गणित (31–60), पर्यावरण अध्ययन (61–90), भाषा-I हिन्दी (91–120)</strong> तथा <strong>भाषा-II संस्कृत (121–150)</strong>।</li>
+          <li>Master CBT scoring: सही +1, गलत −1/3, अनुत्तरित 0; विकल्प E = NOT ATTEMPTED।</li>
+          <li>Student ID (3–24 अक्षर) से प्रगति सेव होगी; Resume/Restart और Daily Ranking उपलब्ध हैं।
+          <li>प्रश्नों को छोटा और स्पष्ट रखने के लिए डिफ़ॉल्ट भाषा मोड <strong>केवल हिन्दी</strong> रखा गया है। आप परीक्षा के दौरान ऊपर दिए गए मेनू से कभी भी <strong>Only English</strong> या <strong>द्विभाषी (Hindi + English)</strong> चुन सकते हैं।</li>
+          <li>परीक्षा सबमिट करने के तुरंत बाद आपका विषय-वार स्कोरकार्ड और सभी 150 प्रश्नों की व्याख्या खुल जाएगी।</li>
+        </ul>
+      </div>
+
+      <div class="cand-row">
+        <input type="text" id="candNameInput" class="cand-input" placeholder="विद्यार्थी का नाम" maxlength="100" value="परीक्षार्थी">
+        <input type="text" id="masterStudentId" class="cand-input" maxlength="24" placeholder="Student ID (3–24 characters)" autocomplete="off">
+      </div>
+
+      <button class="btn-start" onclick="masterStartTest('start')">🚀 परीक्षा प्रारंभ करें (Start CBT Exam)</button>
+      <button class="btn-start" style="margin-top:9px;background:#2563eb" onclick="masterStartTest('resume')">↩ Resume Test</button>
+      <button class="btn-start" style="margin-top:9px;background:#f59e0b;color:#111827" onclick="masterStartTest('restart')">🔄 Restart Test</button>
+      <button class="btn-start" style="margin-top:9px;background:#7e22ce" onclick="masterToggleRanking()">🏆 Daily Leaderboard / Ranking</button>
+      <p id="masterFirebaseStatus" style="margin-top:10px;font-size:.84rem;color:#475569">Firebase Global Ranking • LocalStorage केवल offline backup</p>
+      <div id="masterRankingPanel" style="display:none;margin-top:12px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 2. ACTIVE CBT SCREEN ==================== -->
+<div id="cbtScreen" style="display:none;">
+  <div class="cbt-topbar">
+    <div class="exam-brand">
+      <h2>CTET Paper-I (ATA-19-I | Code-A)</h2>
+      <small id="candLabel">अभ्यर्थी: परीक्षार्थी | भाषा-I: हिन्दी, भाषा-II: संस्कृत</small>
+    </div>
+    <div class="topbar-controls">
+      <select id="langModeSelect" class="lang-select" onchange="changeLangMode(this.value)">
+        <option value="hi" selected>भाषा मोड: केवल हिन्दी (Default)</option>
+        <option value="en">Language: Only English</option>
+        <option value="bi">द्विभाषी (Hindi + English)</option>
+      </select>
+      <div class="timer-box">⏱ <span id="timerText">150:00</span></div>
+      <button class="btn-submit-top" onclick="confirmSubmitModal()">सबमिट करें (Submit)</button>
+    </div>
+  </div>
+
+  <!-- Section Tabs -->
+  <div class="sec-bar">
+    <button class="sec-tab active" id="secBtn-0" onclick="goSection(0)">1. बाल विकास (1–30) <span id="cnt-0">[0/30]</span></button>
+    <button class="sec-tab" id="secBtn-1" onclick="goSection(1)">2. गणित (31–60) <span id="cnt-1">[0/30]</span></button>
+    <button class="sec-tab" id="secBtn-2" onclick="goSection(2)">3. पर्यावरण अध्ययन (61–90) <span id="cnt-2">[0/30]</span></button>
+    <button class="sec-tab" id="secBtn-3" onclick="goSection(3)">4. भाषा-I : हिन्दी (91–120) <span id="cnt-3">[0/30]</span></button>
+    <button class="sec-tab" id="secBtn-4" onclick="goSection(4)">5. भाषा-II : संस्कृत (121–150) <span id="cnt-4">[0/30]</span></button>
+  </div>
+
+  <div class="cbt-main">
+    <!-- Question Box -->
+    <div class="q-panel">
+      <div class="q-header-strip">
+        <span class="q-num-badge" id="qBadge">प्रश्न 1 / 150 | बाल विकास व शिक्षाशास्त्र</span>
+        <span class="q-marks-badge">सही: +1 | गलत: −1/3 | E: NOT ATTEMPTED</span>
+      </div>
+
+      <div id="questionContainer"></div>
+
+      <div class="q-footer-btns">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn-act btn-prev" onclick="prevQuestion()">← पिछला (Previous)</button>
+          <button class="btn-act btn-review" onclick="markForReviewAndNext()">🟣 समीक्षा हेतु चिह्नित (Mark &amp; Next)</button>
+          <button class="btn-act btn-clear" onclick="clearResponse()">चयन हटाएं (Clear)</button>
+        </div>
+        <button class="btn-act btn-save" onclick="saveAndNext()">सहेजें और अगला (Save &amp; Next) →</button>
+      </div>
+    </div>
+
+    <!-- Question Palette -->
+    <div class="palette-box">
+      <div class="pal-title">
+        <span id="palSecTitle">प्रश्न पैलेट (1–30)</span>
+        <span id="totalAnsBadge" style="color:var(--primary);">हल: 0/150</span>
+      </div>
+      <div class="legend-grid">
+        <div class="leg-cell"><span class="sw" style="background:var(--green);"></span> उत्तर दिया (<span id="stAns">0</span>)</div>
+        <div class="leg-cell"><span class="sw" style="background:var(--red);"></span> उत्तर नहीं (<span id="stNoAns">1</span>)</div>
+        <div class="leg-cell"><span class="sw" style="background:var(--purple); border-radius:50%;"></span> समीक्षा (<span id="stRev">0</span>)</div>
+        <div class="leg-cell"><span class="sw" style="background:#f8fafc; border:1px solid #cbd5e1;"></span> नहीं देखा (<span id="stNotVis">149</span>)</div>
+      </div>
+      <div class="pal-grid" id="paletteGrid"></div>
+      <button class="btn-submit-top" style="width:100%; margin-top:14px; padding:10px; background:#dc2626; color:white;" onclick="confirmSubmitModal()">✅ परीक्षा समाप्त एवं सबमिट करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 3. RESULT & ANALYSIS SCREEN ==================== -->
+<div id="resultScreen" class="res-wrap" style="display:none;">
+  <div class="res-card">
+    <div class="res-top">
+      <div>
+        <h2 style="color:var(--primary);">📊 परीक्षा परिणाम एवं विश्लेषण (CTET Paper-I ATA-19-I | Code-A)</h2>
+        <small id="resCandMeta" style="color:var(--muted);"></small>
+      </div>
+      <button class="btn-act btn-save" onclick="location.reload()">🔄 पुनः नया टेस्ट दें</button>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="big" id="resScore">0 / 150</div><div class="lbl">कुल प्राप्तांक</div></div>
+      <div class="kpi-box"><div class="big" id="resAcc">0%</div><div class="lbl">सटीकता (Accuracy)</div></div>
+      <div class="kpi-box"><div class="big" id="resTime">00:00</div><div class="lbl">लिया गया समय</div></div>
+      <div class="kpi-box"><div class="big" id="resStatus" style="font-size:1.15rem;">—</div><div class="lbl">योग्यता स्थिति (90+ Gen / 82+ Res)</div></div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="res-table">
+        <thead>
+          <tr>
+            <th>खंड (Section)</th>
+            <th>कुल प्रश्न</th>
+            <th>सही (Correct)</th>
+            <th>गलत (Incorrect)</th>
+            <th>अनुत्तरित (Skipped)</th>
+            <th>अंक (Score)</th>
+          </tr>
+        </thead>
+        <tbody id="resTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="res-card">
+    <h3 style="margin-bottom:10px;">📖 संपूर्ण उत्तर कुंजी एवं व्याख्या (Answer Key &amp; Solutions)</h3>
+    <div class="filter-row">
+      <button class="sec-tab active" onclick="filterReview('all', this)">सभी (150)</button>
+      <button class="sec-tab" onclick="filterReview('correct', this)">केवल सही उत्तर</button>
+      <button class="sec-tab" onclick="filterReview('wrong', this)">केवल गलत उत्तर</button>
+      <button class="sec-tab" onclick="filterReview('skipped', this)">अनुत्तरित</button>
+    </div>
+    <div id="reviewListContainer"></div>
+  </div>
+</div>
+
+<!-- Custom Submit Modal -->
+<div class="modal-bg" id="submitModal">
+  <div class="modal-box">
+    <h3>परीक्षा सबमिट करें?</h3>
+    <p id="modalSummaryText">क्या आप वाकई परीक्षा सबमिट करना चाहते हैं?</p>
+    <div class="modal-actions">
+      <button class="btn-act btn-prev" onclick="closeSubmitModal()">रद्द करें</button>
+      <button class="btn-act" style="background:var(--green); color:white;" onclick="finalizeSubmit()">हाँ, सबमिट करें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const sectionsMeta = [
+  { name: "बाल विकास व शिक्षाशास्त्र (CDP)", start: 0, end: 29 },
+  { name: "गणित (Mathematics)", start: 30, end: 59 },
+  { name: "पर्यावरण अध्ययन (EVS)", start: 60, end: 89 },
+  { name: "भाषा-I : हिन्दी (Hindi)", start: 90, end: 119 },
+  { name: "भाषा-II : संस्कृत (Sanskrit)", start: 120, end: 149 }
+];
+
+const passages = {
+  hi_p1: `निर्देश : नीचे दिए गए गद्यांश को पढ़कर पूछे गए प्रश्नों (प्र. सं. 91 से 99 तक) के सबसे उपयुक्त उत्तर वाले विकल्प को चुनिए :\n\nआधुनिक शिक्षा का नतीजा हमने देख लिया। हमने उस शिक्षा का नतीजा भी देख लिया, जिसमें 'विकसित विज्ञान' का सबसे महत्त्वपूर्ण स्थान है, जिसके कारण व्यक्ति को कहीं भी या कितना भी मिलने के बावजूद तृप्ति नहीं होती। इसका कारण यही है कि शिक्षा के स्वाभाविक और आवश्यक अंगों को छोड़कर हमने ऐसे विषयों पर अधिक ध्यान दिया, जो मनुष्य का एकतरफा विकास करते हैं, जिनके कारण व्यक्तित्व का बड़े-से-बड़ा भाग अतृप्त रह जाता है। बाल्यावस्था में भी कला-शिक्षा को अभी तक उचित स्थान नहीं मिला है। जहाँ मिलता भी है, वहाँ बच्चा ग्यारह बारह वर्ष का होते ही उसके शिक्षा-क्रम में से कला-प्रवृत्तियों को निकाल दिया जाता है। ऐसा ही हर्बर्ट रीड ने कहा है :\n\n“हमारा अनुभव हमें बताता है कि हर व्यक्ति ग्यारह साल की उम्र के बाद, किशोर-अवस्था और उसके बाद भी सारे जीवन-काल तक किसी-न-किसी कला-प्रवृत्ति को अपने भाव-प्रकटन का जरिया बनाये रख सकता है। आज के सभी विषय जिन पर हम अपनी एकमात्र श्रद्धा करते हैं, जैसे गणित, भूगोल, इतिहास, रसायनशास्त्र और यहाँ तक कि साहित्य भी - जिस तरह पढ़ाये जाते हैं, उन सबकी बुनियाद तार्किक है। इन पर एकमात्र जोर देने के कारण कला-प्रवृत्तियाँ, जो भावना-प्रधान होती हैं, पाठ्यक्रम से करीब-करीब निकल जाती हैं। ये प्रवृत्तियाँ केवल पाठ्यक्रम से ही नहीं निकल जातीं, बल्कि इन तार्किक विषयों को महत्त्व देने के कारण व्यक्ति के दिमाग से भी बिलकुल निकल जाती हैं। किशोर-अवस्था को इस तरह गलत रास्ते पर ले जाने का नतीजा भयानक हो रहा है। सभ्यता रोज-ब-रोज बेढब होती जा रही है। व्यक्ति का गलत विकास हो रहा है। उसका मानस अस्वस्थ है, परिवार दुखी है। समाज में फूट पड़ी है और दुनिया पर ध्वंस करने का ज्वर चढ़ा है। इन भयानक अवस्थाओं को हमारा ज्ञान-विज्ञान सहारा दे रहा है। आज की तालीम भी इसी दौड़ में साथ दे रही है।”`,
+  hi_p2: `निर्देश : निम्नलिखित काव्यांश को पढ़कर पूछे गए प्रश्नों (प्रश्न 100 से 105 तक) के सबसे उपयुक्त उत्तर वाले विकल्प चुनिए :\n\nसाकार, दिव्य गौरव विराट !\nपौरुष के पुंजीभूत ज्वाल !\nमेरी जननी के हिमकिरीट !\nमेरे भारत के दिव्य भाल !\nमेरे नगपति ! मेरे विशाल !\n\nयुग-युग अजेय, निर्बंध, मुक्त,\nयुग-युग गर्वोन्नत नित महान,\nनिस्सीम व्योम में तान रहे,\nयुग से किस महिमा का वितान ?\n\nकैसी अखंड यह चिर समाधि ?\nयतिवर ! कैसा यह अमर ध्यान ?\nतू महाशून्य में खोज रहा\nकिस जटिल समस्या का निदान ?\nउलझन का कैसा विषम-जाल\nमेरे नगपति ! मेरे विशाल !`,
+  sa_p1: `निर्देश : अधोलिखितं गद्यांशं पठित्वा तदाधारितप्रश्नानां (121 - 128) विकल्पात्मकोत्तरेषु उचिततमम् उत्तरं चित्वा लिखत -\n\nवृद्धः पिता स्वपुत्रान् कृषिकर्मणः सञ्चालनाय भूयोभूयः प्रेरयति। किन्तु सर्वेऽपि अलसाः पुत्राः न शृण्वन्ति। एकदा स वार्धक्यजनितेन रोगेण ग्रस्तः शय्यासीनो जातः। सः कलहायमानेषु पुत्रेषु सङ्घबद्धतायाः महत्त्वं बोधनाय उपायमचिन्तयत्। सर्वानपि पुत्रान् आहूय स एकस्मै सुबद्धं दण्डचतुष्टयं दत्वा अवदत् - त्वमेनं भञ्जय। स कथमपि भङ्क्तुं नाशक्नोत्। तदा अपरः पुत्रः तथैव आदिष्टः। सोऽपि तद्दण्डचतुष्टयं भङ्क्तुं समर्थो न जातः। इयमेव दशा अपरद्वयोः पुत्रयोः अपि अभवत्। तदा वृद्धः पिता सुबद्धं दण्डचतुष्टयं निर्बध्य एकैकं दण्डं पुत्रेभ्यः दत्तवान्। तं दण्डं त्रोटयितुं स सर्वानपि आदिष्टवान्। सर्वे पुत्राः स्वस्वहस्तस्थितं दण्डं भङ्क्तुं समर्थाः अभवन्। तदा पिता कथितवान् यदि यूयं पृथक् पृथक् तिष्ठथ तदा कश्चित् शत्रुः युष्मान् एकैकान् विनाशयिष्यति। यदि यूयं सर्वे मिलित्वा सुबद्धाः तिष्ठथ तदा कोऽपि बाह्यजनः युष्मान् विनाशयितुं समर्थः न भविष्यति। तस्मात् दिवसात् सर्वेऽपि चत्वारः पुत्राः स्वस्वविचारान् त्यक्त्वा परस्परं मिलित्वा गृहेऽवसन्। पितरं च सेवया स्वस्थम् अकुर्वन्।`,
+  sa_p2: `निर्देश : अधोलिखितं गद्यांशं पठित्वा तदाधारित प्रश्नानां (129 - 135) विकल्पात्मकोत्तरेभ्यः उचिततमम् उत्तरं चित्वा लिखत -\n\nएकदा दरिद्रेभ्यः दातुं कम्बलाः नृपेण चाणक्याय समर्पिताः। चाणक्यस्य उटजं नगराद् बहिः आसीत्। केचन चौराः कम्बलान् अपहर्तुं चिन्तितवन्तः। ते रात्रौ चाणक्यस्य उटजं प्राविशन्। तत्र अतीव शैत्यम् आसीत्। चाणक्यः कटे सुप्तः आसीत्। पार्श्वे कम्बलानां राशिः आसीत्। चौराणाम् आश्चर्यम्। चाणक्यः कम्बलानां विना निद्रां करोति। चौराः चौरकर्म न अकुर्वन्। ते चाणक्यं प्रबोधितवन्तः। चौराः- चाणक्य महोदय ! पार्श्वे कम्बलानां राशिः। शीतकालोऽपि वर्तते। तथापि त्वं किमर्थं भूमौ शयनं करोषि ? चाणक्यः उक्तवान् - कम्बलाः दरिद्रेभ्यः दानाय नृपेण दत्ताः। श्वः प्रभाते वितरणं करिष्यामि। तेषां उपयोगाय नास्ति ममाधिकारः। अहं विरक्तः सदा तृप्तः। इति श्रुत्वा चौराणां लज्जा उत्पन्ना। अन्येषां वस्तुनाम् उपयोगेन अधर्मः भवति।`
+};
+
+// All 150 Questions verbatim from ATA-19-I Code-A (2022033031.pdf & 2022033077.pdf)
+const Q_DATA = [
+  // ==================== PART I: CDP (Q. 1 - 30) ====================
+  {
+    id: 1, sec: 0, ans: 1,
+    hi: "भाषा के अर्जन एवं विकास के लिए सर्वाधिक संवेदनशील अवधि कौन सी है ?",
+    en: "The most critical period of acquisition and development of language is",
+    optsHi: ["जन्म पूर्व अवधि", "प्रारंभिक बाल्यावस्था", "मध्य बाल्यावस्था", "किशोरावस्था"],
+    optsEn: ["pre-natal period.", "early childhood.", "middle childhood.", "adolescence."],
+    exp: "प्रारंभिक बाल्यावस्था (2 से 6 वर्ष) भाषा के अर्जन एवं विकास के लिए सर्वाधिक संवेदनशील (संवेदी) अवधि मानी जाती है।"
+  },
+  {
+    id: 2, sec: 0, ans: 1,
+    hi: "निम्नलिखित में से कौन सी लॉरेंस कोलबर्ग के द्वारा प्रस्तावित नैतिक विकास की एक अवस्था है ?",
+    en: "Which of the following is a stage of moral development proposed by Lawrence Kohlberg ?",
+    optsHi: ["प्रसुप्ति अवस्था", "सामाजिक अनुबंध अभिविन्यास", "मूर्त संक्रियात्मक अवस्था", "उद्योग बनाम अधीनता अवस्था"],
+    optsEn: ["Latency Stage", "The social contract orientation", "Concrete operational stage", "Industry vs. Inferiority stage"],
+    exp: "सामाजिक अनुबंध अभिविन्यास (Social contract orientation) कोलबर्ग के उत्तर-पारंपरिक नैतिक स्तर का चरण है।"
+  },
+  {
+    id: 3, sec: 0, ans: 0,
+    hi: "कक्षा में परिचर्चा के दौरान एक शिक्षक प्रायः लड़कियों की तुलना में लड़कों पर अधिक ध्यान देता है। यह किसका उदाहरण है ?",
+    en: "During classroom discussions, a teacher often pays more attention to boys than girls. This is an example of",
+    optsHi: ["जेंडर पक्षपात", "जेंडर पहचान", "जेंडर संबद्धता", "जेंडर समरूपता"],
+    optsEn: ["Gender bias.", "Gender identity.", "Gender relevance.", "Gender constancy."],
+    exp: "लड़कियों की तुलना में लड़कों पर अधिक ध्यान देना स्पष्ट रूप से जेंडर पक्षपात (Gender bias) का उदाहरण है।"
+  },
+  {
+    id: 4, sec: 0, ans: 0,
+    hi: "बच्चों में जेंडर रूढ़िवादिता एवं जेंडर-भूमिका अनुरूपता को कम करने के लिए निम्नलिखित में से कौन सी पद्धति प्रभावशाली है ?",
+    en: "Which of the following is an effective strategy to reduce children's gender stereotyping and gender-role conformity ?",
+    optsHi: ["जेंडर-पक्षपात के बारे में परिचर्चा।", "जेंडर-विशिष्ट भूमिकाओं को महत्त्व देना।", "जेंडर-पृथक खेल समूह बनाना।", "जेंडर-पृथक बैठने की व्यवस्था करना।"],
+    optsEn: ["Discussion about gender bias", "Emphasizing gender-specific roles", "Gender-segregated play groups", "Gender-segregated seating arrangement"],
+    exp: "जेंडर पक्षपात के बारे में खुली परिचर्चा बच्चों में जेंडर रूढ़िवादिता को कम करने की सबसे प्रभावशाली पद्धति है।"
+  },
+  {
+    id: 5, sec: 0, ans: 1,
+    hi: "निम्नलिखित में से किस मनोवैज्ञानिक ने बच्चों को ज्ञान के सक्रिय जिज्ञासु के रूप में देखते हुए उनके चिंतन पर सामाजिक एवं सांस्कृतिक विषय वस्तुओं के प्रभाव को महत्त्व दिया ?",
+    en: "Which of the following theorists while viewing children as active seekers of knowledge emphasized the influence of social and cultural contents on their thinking ?",
+    optsHi: ["जॉन बी. वाट्सन", "लेव वायगोट्स्की", "ज़ीन पियाज़े", "लॉरेंस कोलबर्ग"],
+    optsEn: ["John B. Watson", "Lev Vygotsky", "Jean Piaget", "Lawrence Kohlberg"],
+    exp: "लेव वायगोट्स्की ने सामाजिक-सांस्कृतिक सिद्धांत प्रतिपादित किया जिसमें बच्चे के संज्ञानात्मक विकास पर समाज और संस्कृति के प्रभाव को महत्त्व दिया गया है।"
+  },
+  {
+    id: 6, sec: 0, ans: 0,
+    hi: "जिग-सॉ पहेली को करते समय 5 वर्ष की नज्मा स्वयं से कहती है, “नीला टुकड़ा कहाँ है ? नहीं, यह वाला नहीं, गाढ़े रंग वाला जिससे यह जूता पूरा बन जाएगा”।\nइस प्रकार की वार्ता को वायगोट्स्की किस तरह संबोधित करते हैं ?",
+    en: "While working on a jig-saw puzzle, 5 years old Najma says to herself, \"Where is the blue piece ? No, not this one, darker one that would go here and make this shoe\".\nThis kind of talk is referred to by Vygotsky as",
+    optsHi: ["व्यक्तिगत वार्ता", "जोर से बोलना", "पाड़ (ढाँचा)", "आत्मकेन्द्रित वार्ता"],
+    optsEn: ["private speech.", "talk aloud.", "scaffolding.", "egocentric speech."],
+    exp: "वायगोट्स्की के अनुसार जब बच्चा स्वयं से बात करके अपने कार्य को निर्देशित करता है तो इसे 'व्यक्तिगत वार्ता' (Private speech) कहते हैं।"
+  },
+  {
+    id: 7, sec: 0, ans: 3,
+    hi: "बच्चों को संकेत देना तथा आवश्यकता पड़ने पर सहयोग प्रदान करना, निम्नलिखित में से किसका उदाहरण है ?",
+    en: "Giving cues to children and offering support as and when needed is an example of",
+    optsHi: ["प्रबलन", "अनुबंधन", "मॉडलिंग", "पाड़ (ढाँचा)"],
+    optsEn: ["reinforcement.", "conditioning.", "modelling.", "scaffolding."],
+    exp: "अस्थायी सहयोग, संकेत या इशारा देना पाड़ या ढाँचा (Scaffolding) कहलाता है।"
+  },
+  {
+    id: 8, sec: 0, ans: 1,
+    hi: "निम्नलिखित व्यवहारों में से कौन सा ज़ीन पियाजे के द्वारा प्रस्तावित 'मूर्त संक्रियात्मक अवस्था' को विशेषित करता है ?",
+    en: "Which of the following behaviours characterize the 'concrete operational stage' as proposed by Jean Piaget ?",
+    optsHi: ["परिकल्पित-निगमनात्मक तर्क; साध्यात्मक विचार", "संरक्षण; कक्षा समावेशन", "आस्थगित अनुकरण; पदार्थ स्थायित्व", "प्रतीकात्मक खेल; विचारों की अनुत्क्रमणीयता"],
+    optsEn: ["Hypothetico-deduction reasoning; propositional thought", "Conservation; class inclusion", "Deferred imitation; object permanence", "Make-believe play; irreversibility of thought"],
+    exp: "मूर्त संक्रियात्मक अवस्था (7-11 वर्ष) की मुख्य विशेषताएँ संरक्षण (Conservation), वर्गीकरण एवं कक्षा समावेशन (Class inclusion) हैं।"
+  },
+  {
+    id: 9, sec: 0, ans: 0,
+    hi: "बच्चों के संज्ञानात्मक विकास के संदर्भ में निम्नलिखित में से कौन सी पियाजे की संरचना है ?",
+    en: "Which of the following is a Piagetian construct in the context of cognitive development of children ?",
+    optsHi: ["स्कीमा", "अवलोकन अधिगम", "अनुबंधन", "प्रबलन"],
+    optsEn: ["Schemas", "Observational learning", "Conditioning", "Reinforcement"],
+    exp: "स्कीमा (Schemas) पियाजे के संज्ञानात्मक विकास सिद्धांत की प्रमुख संरचना है।"
+  },
+  {
+    id: 10, sec: 0, ans: 1,
+    hi: "आकलन का प्राथमिक उद्देश्य क्या होना चाहिए ?",
+    en: "Primary objective of Assessment should be",
+    optsHi: ["विद्यार्थियों के लिए श्रेणी निश्चित करना।", "संबंधित अवधारणाओं के बारे में बच्चों की स्पष्टता तथा भ्रांतियों को समझना।", "विद्यार्थियों के प्राप्तांकों के आधार पर उनको नामांकित करना।", "रिपोर्ट कार्ड में उत्तीर्ण या अनुत्तीर्ण अंकित करना।"],
+    optsEn: ["assigning rank to students.", "understanding children's clarity and confusions about related concepts.", "labelling students as per their score.", "marking pass or fail in the report cards."],
+    exp: "आकलन का मुख्य उद्देश्य बच्चों की अवधारणात्मक स्पष्टता और उनकी भ्रांतियों की पहचान कर शिक्षण में सुधार करना है।"
+  },
+  {
+    id: 11, sec: 0, ans: 3,
+    hi: "निम्नलिखित कथनों में से कौन सा बुद्धि के बारे में सही है ?",
+    en: "Which of the following statements about intelligence is correct ?",
+    optsHi: ["बुद्धि एक निश्चित योग्यता है जो जन्म के समय ही निर्धारित होती है।", "बुद्धि को मानकीकृत परीक्षणों के प्रयोग से सटीक रूप से मापा एवं निर्धारित किया जा सकता है।", "बुद्धि एक एकात्मक कारक तथा एक एकाकी विशेषक है।", "बुद्धि बहु-आयामी है तथा जटिल योग्यताओं का एक समूह है।"],
+    optsEn: ["Intelligence is a fixed ability determined at the time of birth only.", "Intelligence can be accurately measured and determined by using standardized tests.", "Intelligence is a unitary factor and a single trait.", "Intelligence is multi-dimensional and a set of complex abilities."],
+    exp: "आधुनिक मनोवैज्ञानिक दृष्टिकोण से बुद्धि बहु-आयामी (Multi-dimensional) है और जटिल योग्यताओं का समूह है।"
+  },
+  {
+    id: 12, sec: 0, ans: 0,
+    hi: "रूही हमेशा समस्या के एकाधिक समाधानों के बारे में सोचती है। इनमें से काफी समाधान मौलिक होते हैं। रूही किन गुणों का प्रदर्शन कर रही है ?",
+    en: "Ruhi always thinks of multiple solutions to a problem many of which are original solutions. Ruhi is displaying characteristics of a/an",
+    optsHi: ["सृजनात्मक विचारक", "अभिसारिक विचारक", "अनम्य विचारक", "आत्म-केन्द्रित विचारक"],
+    optsEn: ["creative thinker.", "convergent thinker.", "rigid thinker.", "egocentric thinker."],
+    exp: "एक समस्या के अनेक मौलिक समाधान सोचना अपसारी चिंतन और सृजनात्मक विचारक (Creative thinker) की पहचान है।"
+  },
+  {
+    id: 13, sec: 0, ans: 3,
+    hi: "शिक्षण-अधिगम प्रक्रिया में, वंचित समूह से संबंधित विद्यार्थियों के द्वारा सहभागिता कम होने की स्थिति में एक शिक्षक को क्या करना चाहिए ?",
+    en: "In a situation of less participation of students belonging to a deprived group in teaching - learning process, a teacher should",
+    optsHi: ["बच्चों को विद्यालय छोड़ने के लिए कहना चाहिए।", "इस स्थिति को जैसी है, स्वीकार कर लेना चाहिए।", "इन विद्यार्थियों से अपनी अपेक्षाओं को कम करना चाहिए।", "अपनी शिक्षण पद्धति पर विचार करना चाहिए तथा बच्चों की सहभागिता में सुधार करने के लिए नए तरीके ढूँढ़ने चाहिए।"],
+    optsEn: ["ask the children to withdraw from school.", "accept this situation as it is.", "lower her expectations from such students.", "reflect on her own teaching and find ways to improve student's involvement."],
+    exp: "शिक्षक को अपनी शिक्षण पद्धति पर चिंतन करके सभी बच्चों की सक्रिय सहभागिता बढ़ाने के नए उपाय करने चाहिए।"
+  },
+  {
+    id: 14, sec: 0, ans: 2,
+    hi: "एक समावेशी कक्षा में, एक शिक्षक को विशिष्ट शैक्षिक योजनाओं को",
+    en: "In an inclusive classroom, a teacher ________ Individualized Education Plans.",
+    optsHi: ["तैयार नहीं करना चाहिए।", "कभी-कभी तैयार करना चाहिए।", "सक्रिय रूप से तैयार करना चाहिए।", "तैयार करने के लिए हतोत्साहित होना चाहिए।"],
+    optsEn: ["should not prepare", "should occasionally prepare", "should actively prepare", "should discourage the preparation of"],
+    exp: "समावेशी कक्षा में प्रत्येक बच्चे की विविध आवश्यकताओं की पूर्ति हेतु विशिष्ट शैक्षिक योजना (IEP) सक्रिय रूप से तैयार करनी चाहिए।"
+  },
+  {
+    id: 15, sec: 0, ans: 2,
+    hi: "'पठनवैफल्य' बच्चों के प्राथमिक लक्षण क्या हैं ?",
+    en: "The primary characteristic of children with 'dyslexia' includes",
+    optsHi: ["न्यून-अवधान विकार", "अपसारी चिंतन; पढ़ने में धाराप्रवाहिता", "धाराप्रवाह पढ़ने की अक्षमता", "एक ही गतिविषयक कार्य को बार-बार दोहराना"],
+    optsEn: ["attention deficit disorders.", "divergent thinking; fluency in reading.", "inability to read fluently.", "engaging in repetitive locomotor actions."],
+    exp: "पठनवैफल्य (Dyslexia) का प्राथमिक लक्षण धाराप्रवाह पढ़ने में कठिनाई या अक्षमता है।"
+  },
+  {
+    id: 16, sec: 0, ans: 2,
+    hi: "शिक्षा का अधिकार अधिनियम, 2009 में उल्लेख की गई 'समावेशी शिक्षा' की अवधारणा निम्नलिखित में किस पर आधारित है ?",
+    en: "The concept of 'Inclusive Education' as advocated in the Right to Education Act, 2009 is based on",
+    optsHi: ["व्यवहारवादी सिद्धांत", "अशक्त बच्चों के प्रति एक सहानुभूतिक अभिवृत्ति", "अधिकार-आधारित मानवतावादी परिप्रेक्ष्य", "मुख्यतः व्यावसायिक शिक्षा उपलब्ध करा करके अशक्त बच्चों को मुख्यधारा में शामिल करना"],
+    optsEn: ["the behaviouristic principles.", "a sympathetic attitude towards disabled.", "a rights-based humanistic perspective.", "mainstreaming of the disabled by offering them primarily vocational education."],
+    exp: "RTE 2009 के अंतर्गत समावेशी शिक्षा अधिकार-आधारित मानवतावादी परिप्रेक्ष्य (Rights-based humanistic perspective) पर आधारित है।"
+  },
+  {
+    id: 17, sec: 0, ans: 3,
+    hi: "संरचनावादी ढाँचे में, अधिगम प्राथमिक रूप से",
+    en: "In the constructivist framework, learning is primarily",
+    optsHi: ["यंत्रवत् याद करने पर आधारित है।", "प्रबलन पर केंद्रित है।", "अनुबंधन द्वारा अर्जित है।", "अवबोधन की प्रक्रिया पर केंद्रित है।"],
+    optsEn: ["based on rote-memorization.", "centered around reinforcement.", "acquired through conditioning.", "focused on the process of meaning-making."],
+    exp: "संरचनावादी (Constructivist) दृष्टिकोण में अधिगम अर्थ-निर्माण या अवबोधन (Meaning-making) की सक्रिय प्रक्रिया पर केंद्रित है।"
+  },
+  {
+    id: 18, sec: 0, ans: 3,
+    hi: "अनेक घटनाओं के बारे में बच्चों के द्वारा बनाए गए 'सहजानुभूत सिद्धांतों' के संदर्भ में एक शिक्षिका को क्या करना चाहिए ?",
+    en: "'Naive theories' that children construct about various phenomenon",
+    optsHi: ["बच्चों के इन सिद्धान्तों को अनदेखा करना चाहिए।", "बच्चों को दंडित करना चाहिए।", "बार-बार याद करने के द्वारा एक सही सिद्धांत से 'बदल' देना चाहिए।", "प्रतिकूल प्रमाण एवं उदाहरणों को प्रस्तुत करके बच्चों के इन सिद्धान्तों को चुनौती देनी चाहिए।"],
+    optsEn: ["should be ignored by the teacher.", "should be punished by the teacher.", "should be 'replaced' by correct one through repetitive memorization.", "should be challenged by presenting counter evidence and examples."],
+    exp: "बच्चों की वैकल्पिक अवधारणाओं या सहजानुभूत सिद्धांतों को प्रतिकूल प्रमाण एवं उदाहरण देकर चुनौती देनी चाहिए ताकि वे स्वयं सही अवधारणा का निर्माण कर सकें।"
+  },
+  {
+    id: 19, sec: 0, ans: 1,
+    hi: "छात्र केंद्रित शिक्षाशास्त्र की क्या विशेषता है ?",
+    en: "Child-centered pedagogy promotes",
+    optsHi: ["केवल पाठ्यपुस्तकों पर निर्भर होना", "बच्चों के अनुभवों को प्रमुखता देना", "यंत्रवत् याद करना", "योग्यता के आधार पर विद्यार्थियों को नामांकित करना तथा वर्गीकरण करना"],
+    optsEn: ["exclusive reliance on text books.", "giving primacy to children's experiences.", "rote memorisation.", "labelling and categorization of students base on ability."],
+    exp: "बाल-केंद्रित शिक्षाशास्त्र बच्चों के अनुभवों और उनकी सक्रिय सहभागिता को प्रमुखता देता है।"
+  },
+  {
+    id: 20, sec: 0, ans: 2,
+    hi: "संवेग एवं संज्ञान एक दूसरे से ________ हैं।",
+    en: "Emotions and cognition are ________ each other.",
+    optsHi: ["पूर्णतया अलग", "स्वतंत्र", "सन्निहित", "संबंधित नहीं"],
+    optsEn: ["completely separate from", "independent of", "inter-woven with", "not related to"],
+    exp: "संवेग (Emotions) और संज्ञान (Cognition) एक-दूसरे में सन्निहित (Inter-woven) होते हैं तथा परस्पर प्रभावित करते हैं।"
+  },
+  {
+    id: 21, sec: 0, ans: 3,
+    hi: "संरचनावादी सिद्धान्तों के अनुसार अधिगम के बारे में निम्नलिखित कथनों में से कौन सा सही है ?",
+    en: "Which of the following statements about learning is correct from a constructivist perspective ?",
+    optsHi: ["अधिगम पुनरुत्पादन एवं स्मरण की प्रक्रिया है।", "अधिगम यंत्रवत् याद करने की प्रक्रिया है।", "अधिगम आवृत्तीय संबंध के द्वारा व्यवहारों का अनुबंधन है।", "अधिगम सक्रिय विनियोजन के द्वारा ज्ञान की संरचना की प्रक्रिया है।"],
+    optsEn: ["Learning is the process of reproduction and recall.", "Learning is the process of rote memorization.", "Learning is conditioning of behaviours by repetitive association.", "Learning is the process of construction of knowledge by active engagement."],
+    exp: "संरचनावाद के अनुसार विद्यार्थी सक्रिय सहभागिता/विनियोजन द्वारा स्वयं अपने ज्ञान की रचना करते हैं।"
+  },
+  {
+    id: 22, sec: 0, ans: 0,
+    hi: "विद्यार्थियों को स्पष्ट उदाहरण एवं गैर-उदाहरण देने के क्या परिणाम हैं ?",
+    en: "Presenting students with clear examples and non-examples",
+    optsHi: ["अवधारणात्मक परिवर्तनों को प्रोत्साहित करने के लिए यह एक प्रभावशाली तरीका है।", "यह विद्यार्थियों के दिमाग मे भ्रांतियाँ उत्पन्न करता है।", "यह अवधारणाओं की समझ में अभाव पैदा करता है।", "यह अवधारणात्मक समझ के बजाय कार्यविधिक/प्रक्रियात्मक ज्ञान पर ध्यान केंद्रित करता है।"],
+    optsEn: ["is an effective way to encourage conceptual change.", "leads to confusion in the minds of students.", "causes gaps in their understanding of concepts.", "focuses on procedural knowledge rather than conceptual understanding."],
+    exp: "स्पष्ट उदाहरण एवं गैर-उदाहरण प्रस्तुत करने से बच्चों को अवधारणा की सीमाएँ स्पष्ट होती हैं और अवधारणात्मक परिवर्तन प्रोत्साहित होता है।"
+  },
+  {
+    id: 23, sec: 0, ans: 3,
+    hi: "बच्चों को अधिगम गतिविधियों में भागीदारी करने के लिए लगातार पुरस्कार देना व दंड का प्रयोग करने से क्या प्रभाव पड़ता है ?",
+    en: "Repeatedly asking children to engage in learning activities either to avoid punishment or to gain a reward",
+    optsHi: ["बाहरी अभिप्रेरणा कम होती है।", "आंतरिक अभिप्रेरणा बढ़ती है।", "यह बच्चों को प्रदर्शन आधारित लक्ष्यों के बजाय निपुणता पर ध्यान देने के लिए प्रोत्साहित करेगा।", "अधिगम में बच्चों की स्वाभाविक अभिरुचि तथा जिज्ञासा कम होती है।"],
+    optsEn: ["decreases extrinsic motivation.", "increases intrinsic motivation.", "would encourage children to focus on mastery rather than performance goals.", "decreases children's natural interest and curiosity involved in learning."],
+    exp: "बाह्य पुरस्कार और दंड के निरंतर प्रयोग से बच्चों की आंतरिक अभिप्रेरणा, स्वाभाविक रुचि व जिज्ञासा कम हो जाती है।"
+  },
+  {
+    id: 24, sec: 0, ans: 1,
+    hi: "निम्नलिखित में से कौन सी प्रथाएँ सार्थक अधिगम को बढ़ावा देती हैं ?\n(i) शारीरिक दंड\n(ii) सहयोगात्मक अधिगम पर्यावरण\n(iii) सतत् एवं समग्र मूल्यांकन\n(iv) निरंतर तुलनात्मक मूल्यांकन",
+    en: "Which of the following practices promote meaningful learning ?\n(i) Corporal punishment\n(ii) Co-operative learning environment\n(iii) Continuous and comprehensive evaluation\n(iv) Constant comparative evaluation",
+    optsHi: ["(i), (ii)", "(ii), (iii)", "(i), (ii), (iii)", "(ii), (iii), (iv)"],
+    optsEn: ["(i), (ii)", "(ii), (iii)", "(i), (ii), (iii)", "(ii), (iii), (iv)"],
+    exp: "सहयोगात्मक अधिगम पर्यावरण (ii) तथा सतत् एवं समग्र मूल्यांकन (iii) सार्थक अधिगम को बढ़ावा देते हैं।"
+  },
+  {
+    id: 25, sec: 0, ans: 3,
+    hi: "शिक्षक बच्चों की जटिल अवधारणाओं की समझ को किस प्रकार सहज कर सकते हैं ?",
+    en: "How can teachers facilitate understanding of complex concepts in children ?",
+    optsHi: ["एक व्याख्यान देकर के।", "प्रतियोगितात्मक अवसरों की व्यवस्था करके।", "बार-बार यांत्रिक अभ्यास के द्वारा।", "अन्वेषण एवं परिचर्चा के लिए अवसर उपलब्ध करके।"],
+    optsEn: ["By delivering a lecture", "By organizing competitive events", "By repetitive mechanical drill", "By providing opportunities for exploration and discussion"],
+    exp: "अन्वेषण (Exploration) और परिचर्चा (Discussion) के अवसर देने से बच्चे जटिल अवधारणाओं को गहराई से समझ पाते हैं।"
+  },
+  {
+    id: 26, sec: 0, ans: 3,
+    hi: "एक प्राथमिक विद्यालय की अध्यापिका बच्चों को एक प्रभावशाली समस्या समाधानकर्ता बनने के लिए किस प्रकार से प्रोत्साहित कर सकती है ?",
+    en: "A primary school teacher can encourage children to become effective problem solvers by",
+    optsHi: ["प्रत्येक छोटे कार्य के लिए भौतिक पुरस्कार देकर।", "केवल प्रक्रियात्मक ज्ञान पर बल/महत्त्व देकर।", "'गलत उत्तरों' को अस्वीकार करके एवं दंडित करके।", "बच्चों को सहजानुभूत अनुमान लगाने के लिए प्रोत्साहित करके तथा उसी पर आधारित विचार मंथन करके।"],
+    optsEn: ["offering materialistic rewards for every small tasks.", "emphasizing only on procedural knowledge.", "dismissing and penalizing 'incorrect answers'.", "encouraging children to make intuitive guesses and then brainstorming on the same."],
+    exp: "सहजानुभूत अनुमान लगाने और विचार-मंथन (Brainstorming) को प्रोत्साहित करने से समस्या-समाधान कौशल विकसित होता है।"
+  },
+  {
+    id: 27, sec: 0, ans: 0,
+    hi: "निम्नलिखित अवधि में से किसमें शारीरिक वृद्धि एवं विकास तीव्र गति से घटित होता है ?",
+    en: "In which of the following periods does physical growth and development occur at a rapid pace ?",
+    optsHi: ["शैशवावस्था एवं प्रारंभिक बाल्यावस्था", "प्रारंभिक बाल्यावस्था एवं मध्य बाल्यावस्था", "मध्य बाल्यावस्था एवं किशोरावस्था", "किशोरावस्था एवं वयस्कता"],
+    optsEn: ["Infancy and early childhood", "Early childhood and middle childhood", "Middle childhood and adolescence", "Adolescence and adulthood"],
+    exp: "शैशवावस्था (जन्म से 2 वर्ष) एवं प्रारंभिक बाल्यावस्था में शारीरिक वृद्धि एवं विकास सर्वाधिक तीव्र गति से होता है।"
+  },
+  {
+    id: 28, sec: 0, ans: 3,
+    hi: "निम्नलिखित में से कौन सा विकास का सिद्धांत नहीं है ?",
+    en: "Which of the following is NOT a principle of development ?",
+    optsHi: ["विकास जीवनपर्यन्त होता है।", "विकास परिवर्त्य होता है।", "विकास आनुवंशिकता एवं पर्यावरण दोनों के द्वारा प्रभावित होता है।", "विकास सार्वभौमिक है तथा सांस्कृतिक संदर्भ इसे प्रभावित नहीं करते।"],
+    optsEn: ["Development is lifelong.", "Development is modifiable.", "Development is influenced by both heredity and environment.", "Development is universal and cultural contents do not influence it."],
+    exp: "सांस्कृतिक संदर्भ विकास को महत्त्वपूर्ण रूप से प्रभावित करते हैं, इसलिए चौथा कथन विकास का सिद्धांत नहीं है।"
+  },
+  {
+    id: 29, sec: 0, ans: 3,
+    hi: "वैयक्तिक विभिन्नताओं का प्राथमिक कारण क्या है ?",
+    en: "The primary cause of individual variations is",
+    optsHi: ["लोगों के द्वारा माता-पिता से प्राप्त आनुवंशिक संकेत पद्धति (कोड)", "जन्मजात विशेषताएँ", "पर्यावरणीय प्रभाव", "आनुवंशिकता एवं पर्यावरण के बीच जटिल पारस्परिक क्रिया।"],
+    optsEn: ["the genetic code received by the individuals from birth parents.", "the inborn characteristics.", "the environmental influences.", "the complex interplay between the heredity and the environment."],
+    exp: "वैयक्तिक विभिन्नताएँ आनुवंशिकता और पर्यावरण के बीच जटिल अंतःक्रिया का परिणाम होती हैं।"
+  },
+  {
+    id: 30, sec: 0, ans: 2,
+    hi: "निम्नलिखित में से कौन सा द्वितीयक सामाजीकरण एजेन्सी का उदाहरण है ?",
+    en: "Which of the following are examples of secondary socializing agency ?",
+    optsHi: ["परिवार एवं पास-पड़ोस", "परिवार एवं मीडिया", "विद्यालय एवं मीडिया", "मीडिया एवं पास-पड़ोस"],
+    optsEn: ["Family and neighbourhood", "Family and media", "School and media", "Media and neighbourhood"],
+    exp: "परिवार प्राथमिक समाजीकरण की एजेंसी है, जबकि विद्यालय एवं मीडिया द्वितीयक समाजीकरण के उदाहरण हैं।"
+  },
+
+  // ==================== PART II: MATHEMATICS (Q. 31 - 60) ====================
+  {
+    id: 31, sec: 1, ans: 3,
+    hi: "तीन ब्रांड A, B तथा C के पेन क्रमशः 10, 12 और 24 के पैकेटों में उपलब्ध हैं। यदि एक दुकानदार को तीनों प्रकार के पेन समान संख्या में खरीदने हैं, तो उसके द्वारा खरीदे जाने वाले पैकेटों की न्यूनतम संख्या क्या होगी ?",
+    en: "Three brands of pens A, B and C are available in packets of 10, 12 and 24 respectively. If a shopkeeper wants to buy equal number of pens of each brand, what is the minimum number of packets of each brand, he should buy ?",
+    optsHi: ["A = 10, B = 12, C = 5", "A = 5, B = 12, C = 10", "A = 10, B = 5, C = 12", "A = 12, B = 10, C = 5"],
+    optsEn: ["A = 10, B = 12, C = 5", "A = 5, B = 12, C = 10", "A = 10, B = 5, C = 12", "A = 12, B = 10, C = 5"],
+    exp: "10, 12 और 24 का LCM = 120। अतः पैकेट: A = 120/10 = 12, B = 120/12 = 10, C = 120/24 = 5।"
+  },
+  {
+    id: 32, sec: 1, ans: 0,
+    hi: "एक वर्ग की भुजा 4 cm है। इसे काट कर 4 बराबर वर्गों में विभाजित किया गया है। प्रत्येक छोटे वर्ग का क्षेत्रफल क्या होगा ?",
+    en: "The side of a square is 4 cm. It is cut into 4 equal squares. What is the area of each small square ?",
+    optsHi: ["4 cm²", "1 cm²", "16 cm²", "8 cm²"],
+    optsEn: ["4 cm²", "1 cm²", "16 cm²", "8 cm²"],
+    exp: "बड़े वर्ग का क्षेत्रफल = 4 × 4 = 16 cm²। 4 बराबर वर्गों में काटने पर प्रत्येक का क्षेत्रफल = 16 / 4 = 4 cm²।"
+  },
+  {
+    id: 33, sec: 1, ans: 0,
+    hi: "निम्नलिखित में से कौन सा कथन सही नहीं है ?",
+    en: "Which of the following statements is not correct ?",
+    optsHi: ["सभी अभाज्य संख्याएँ विषम संख्याएँ होती हैं।", "अभाज्य संख्याएँ अपरिमित रूप से अनेक हैं।", "अभाज्य संख्याओं के केवल दो गुणनखण्ड होते हैं।", "एक अंक वाली केवल चार अभाज्य संख्याएँ हैं।"],
+    optsEn: ["All prime numbers are odd numbers.", "There are infinitely many prime numbers.", "A prime number has only two factors.", "There are only four single digit prime numbers."],
+    exp: "2 एक सम अभाज्य संख्या है, अतः 'सभी अभाज्य संख्याएँ विषम होती हैं' कथन गलत है।"
+  },
+  {
+    id: 34, sec: 1, ans: 3,
+    hi: "वह संख्या जो 1 से 10 (दोनों सम्मिलित) तक सभी संख्याओं से विभाज्य होगी, निम्न है :",
+    en: "A number that is divisible by all the numbers from 1 to 10 (both inclusive) is",
+    optsHi: ["10", "100", "604", "2520"],
+    optsEn: ["10", "100", "604", "2520"],
+    exp: "1 से 10 तक की सभी संख्याओं का लघुत्तम समापवर्त्य (LCM) = 2520।"
+  },
+  {
+    id: 35, sec: 1, ans: 0,
+    hi: "आयशा के पास केवल ₹5 और ₹10 के सिक्के हैं। यदि उसके पास सिक्कों की कुल संख्या 25 और ₹160 का धन है, तो उसके पास ₹5 और ₹10 के सिक्कों की संख्या है :",
+    en: "Ayesha has only ₹5 and ₹10 coins with her. If the total number of coins she has is 25 and the amount of money with her is ₹160, then the number of ₹5 and ₹10 coins with her are",
+    optsHi: ["क्रमशः 18 और 7", "क्रमशः 10 और 15", "क्रमशः 15 और 10", "क्रमशः 20 और 5"],
+    optsEn: ["18 and 7 respectively", "10 and 15 respectively", "15 and 10 respectively", "20 and 5 respectively"],
+    exp: "18 × 5 + 7 × 10 = 90 + 70 = ₹160, और कुल सिक्के = 18 + 7 = 25।"
+  },
+  {
+    id: 36, sec: 1, ans: 1,
+    hi: "मान ज्ञात कीजिए :\n17.5 × 3 − 21 ÷ 7 − 3 × 12.5",
+    en: "Evaluate :\n17.5 × 3 − 21 ÷ 7 − 3 × 12.5",
+    optsHi: ["52.5", "12", "120", "50"],
+    optsEn: ["52.5", "12", "120", "50"],
+    exp: "BODMAS से: (17.5 × 3) − (21 ÷ 7) − (3 × 12.5) = 52.5 − 3 − 37.5 = 12।"
+  },
+  {
+    id: 37, sec: 1, ans: 1,
+    hi: "एक बाग के वृक्षों में नीम के वृक्षों की संख्या एक-छठवाँ भाग है। आधे वृक्ष अशोक के हैं और शेष यूकेलिप्टस के हैं। यदि नीम के वृक्षों की संख्या 5 है, तो बाग में यूकेलिप्टस के कितने वृक्ष हैं ?",
+    en: "One-sixth of the trees in a garden are neem trees. Half of the trees are Ashoka trees and the remaining are eucalyptus trees. If the number of neem trees is five, how many eucalyptus trees are there in the garden ?",
+    optsHi: ["5", "10", "15", "20"],
+    optsEn: ["5", "10", "15", "20"],
+    exp: "कुल वृक्ष = 5 × 6 = 30। अशोक = 30/2 = 15, नीम = 5, शेष यूकेलिप्टस = 30 − (15 + 5) = 10।"
+  },
+  {
+    id: 38, sec: 1, ans: 3,
+    hi: "एक रेलगाड़ी दिल्ली से 29 अगस्त, 2019 को 16:30 बजे प्रस्थान करती है और अपने गंतव्य पर 31 अगस्त को 08:45 बजे पहुँचती है। इस यात्रा का कुल समय है",
+    en: "A train leaves Delhi on 29th August, 2019 at 16:30 hours and reaches its destination on 31st August at 08:45 hours. The total travel time of the journey is",
+    optsHi: ["36 घंटे 15 मिनट", "38 घंटे 45 मिनट", "39 घंटे 45 मिनट", "40 घंटे 15 मिनट"],
+    optsEn: ["36 hours 15 minutes", "38 hours 45 minutes", "39 hours 45 minutes", "40 hours 15 minutes"],
+    exp: "29 अगस्त 16:30 से 31 अगस्त 04:30 तक = 36 घंटे; 04:30 से 08:45 तक = 4 घंटे 15 मिनट। कुल = 40 घंटे 15 मिनट।"
+  },
+  {
+    id: 39, sec: 1, ans: 3,
+    hi: "निम्नलिखित में से किसमें लम्बाइयों को घटते क्रम में व्यवस्थित किया गया है ?",
+    en: "In which of the following, lengths have been arranged in decreasing order ?",
+    optsHi: [
+      "8500 mm, 800 cm 8 mm, 80 dm 8 cm, 8 m",
+      "80 dm 8 cm, 8500 mm, 8 m, 800 cm 8 mm",
+      "8 m, 80 dm 8 cm, 8500 mm, 800 cm 8 mm",
+      "8500 mm, 80 dm 8 cm, 800 cm 8 mm, 8 m"
+    ],
+    optsEn: [
+      "8500 mm, 800 cm 8 mm, 80 dm 8 cm, 8 m",
+      "80 dm 8 cm, 8500 mm, 8 m, 800 cm 8 mm",
+      "8 m, 80 dm 8 cm, 8500 mm, 800 cm 8 mm",
+      "8500 mm, 80 dm 8 cm, 800 cm 8 mm, 8 m"
+    ],
+    exp: "सभी को mm में बदलने पर: 8500 mm > 80 dm 8 cm (8080 mm) > 800 cm 8 mm (8008 mm) > 8 m (8000 mm)।"
+  },
+  {
+    id: 40, sec: 1, ans: 1,
+    hi: "एक 180 cm लम्बी तार को एक आयत का रूप दिया गया। यदि आयत की चौड़ाई 30 cm है, तो इसकी लम्बाई क्या है ?",
+    en: "A 180 cm long wire is formed into a rectangle. If the width of this rectangle is 30 cm, what is its length ?",
+    optsHi: ["45 cm", "60 cm", "90 cm", "120 cm"],
+    optsEn: ["45 cm", "60 cm", "90 cm", "120 cm"],
+    exp: "परिमाप 2(l + 30) = 180 ⇒ l + 30 = 90 ⇒ l = 60 cm।"
+  },
+  {
+    id: 41, sec: 1, ans: 1,
+    hi: "कक्षा II के छात्रों को 44 लिखने के लिए कहा गया, तो कुछ ने 404 लिखा। अध्यापक के रूप में आप इसको कैसे संबोधित करेंगे ?",
+    en: "When asked to write 44, some students of grade II wrote it as 404. As a teacher, how will you address this ?",
+    optsHi: ["उनकी कॉपियों में सही उत्तर लिखेंगे।", "उन्हें मूर्त पदार्थ से विनिमय नियम समझायेंगे।", "उनको उस समूह में रखेंगे, जिसने सही लिखा है।", "उन्हें सही उत्तर प्राप्त करने के लिए कहेंगे।"],
+    optsEn: ["correct their answer in their copies", "explain principle of exchange using concrete material", "group them with those who have done it correctly", "tell them to find out correct answer"],
+    exp: "स्थानीय मान की अवधारणा स्पष्ट करने के लिए मूर्त पदार्थों (बंडल व तीलियों आदि) से विनिमय नियम समझाना सबसे उपयुक्त है।"
+  },
+  {
+    id: 42, sec: 1, ans: 2,
+    hi: "गणित के प्राथमिक पाठ्यक्रम में 'प्रतिचित्रण' का परिचय देने का मुख्य प्रयोजन है\nA. त्रिविम विचार-क्षमता को प्रोत्साहन देना।\nB. आनुपातिक विवेचन को प्रोत्साहन देना।\nC. विषय को सरल और रुचिकर बनाना।\nD. संख्याओं की नीरसता को समाप्त करना।",
+    en: "The main purpose of introducing 'mapping' in the primary Mathematics curriculum is/are\nA. to promote spatial thinking\nB. to promote proportional reasoning\nC. to make subject easy and interesting\nD. to break the monotony of numbers",
+    optsHi: ["A और C", "A और D", "A और B", "B और C"],
+    optsEn: ["A & C", "A & D", "A & B", "B & C"],
+    exp: "प्रतिचित्रण (Mapping) से बच्चों में त्रिविम विचार-क्षमता (Spatial thinking) तथा आनुपातिक विवेचन (Proportional reasoning) विकसित होता है।"
+  },
+  {
+    id: 43, sec: 1, ans: 3,
+    hi: "एन सी एफ (राष्ट्रीय पाठ्यचर्या) 2005 के अनुसार निम्नलिखित में से कौन से विषय प्राथमिक विद्यालय में गणित पाठ्यक्रम का भाग नहीं हैं ?",
+    en: "Which of the following topics are not part of primary school Mathematics curriculum as per NCF 2005 ?",
+    optsHi: ["चौपड़ (टाइलिंग)", "सममिति", "प्रतिरूप", "अनुपात"],
+    optsEn: ["Tessellation", "Symmetry", "Patterns", "Ratio"],
+    exp: "NCF 2005 के अनुसार 'अनुपात' (Ratio) प्राथमिक विद्यालय के गणित पाठ्यक्रम का भाग नहीं है; यह उच्च प्राथमिक स्तर पर पढ़ाया जाता है।"
+  },
+  {
+    id: 44, sec: 1, ans: 1,
+    hi: "सूत्र का प्रयोग किए बिना अध्यापक, निम्नलिखित में से किन साधनों / शिक्षण अधिगम सामग्री का प्रयोग यह दर्शाने के लिए कर सकता है, कि विभिन्न आयामों वाले दो आयतों का क्षेत्रफल समान हो सकता है :\nA. पैमाना\nB. ग्राफ पेपर\nC. धागा\nD. टाइल",
+    en: "Which of the following resources/TLM can be used by the teacher to show that two rectangles of different dimensions can have same area without using formula ?\nA. Scale\nB. Graph paper\nC. Thread\nD. Tiles",
+    optsHi: ["केवल B", "B और D", "केवल C", "A और D"],
+    optsEn: ["only B", "B & D", "only C", "A & D"],
+    exp: "ग्राफ पेपर और टाइलों की सहायता से इकाइयों को गिनकर समान क्षेत्रफल वाले भिन्न आयत आसानी से दिखाए जा सकते हैं।"
+  },
+  {
+    id: 45, sec: 1, ans: 1,
+    hi: "निम्न में से गणित में उपलब्धि कम होने का कारण क्या हो सकता है ?",
+    en: "Which of the following could be contributing factor to underachievement in mathematics ?",
+    optsHi: ["लिंग", "सामाजिक-सांस्कृतिक पृष्ठभूमि", "गणित का स्वरूप", "व्यक्ति की स्वाभाविक क्षमता"],
+    optsEn: ["Gender", "Socio-cultural background", "Nature of Mathematics", "Innate ability of person"],
+    exp: "सामाजिक-सांस्कृतिक पृष्ठभूमि और सीखने के अवसरों की कमी गणित में कम उपलब्धि का एक प्रमुख कारक हो सकता है।"
+  },
+  {
+    id: 46, sec: 1, ans: 1,
+    hi: "यह समझाने के लिए कि 1/4, 1/3 से छोटा है, निम्नलिखित में से कौन सी योजना सबसे अधिक उपयुक्त है ?",
+    en: "Which of the following is the most appropriate strategy to explain that 1/4 is less than 1/3 ?",
+    optsHi: ["लघुत्तम समापवर्तक विधि का प्रयोग", "कागज की पट्टियों का प्रयोग", "डाइनिस ब्लॉक्स (Dienes blocks) का प्रयोग", "संख्या चार्ट का प्रयोग"],
+    optsEn: ["using LCM method", "using paper strips", "using Dienes blocks", "using number chart"],
+    exp: "प्राथमिक स्तर पर भिन्नों की तुलना के लिए समान लंबाई की कागज की पट्टियों (Paper strips) का प्रयोग सर्वाधिक मूर्त एवं उपयुक्त है।"
+  },
+  {
+    id: 47, sec: 1, ans: 2,
+    hi: "प्राथमिक कक्षाओं में बच्चों को गणित पढ़ाने के लिए बनाई जाने वाली पाठ योजना का निम्नलिखित में से कौन सा अति महत्त्वपूर्ण पहलू है ?",
+    en: "Which of the following is the most important aspect of making lesson plan while teaching Mathematics to primary school children ?",
+    optsHi: ["पाठ्य-पुस्तक के अनुक्रम का अनुसरण करना", "गणितीय संकल्पनाओं को संरचनात्मक ढंग से प्रस्तुत करना", "विद्यार्थियों को अवसर देना कि वे संकल्पनाओं की संरचना करें", "क्रियाकलापों को लिखना और इस संदर्भ में प्रश्न देना।"],
+    optsEn: ["following the sequence of text book.", "presenting mathematical concepts in structured manner.", "providing opportunities to students to allow construction of concepts.", "writing activities and questions for reference."],
+    exp: "रचनावादी शिक्षाशास्त्र के अनुसार विद्यार्थियों को स्वयं संकल्पनाओं की संरचना करने का अवसर देना सबसे महत्त्वपूर्ण है।"
+  },
+  {
+    id: 48, sec: 1, ans: 2,
+    hi: "निम्नलिखित में से किसे संरचनात्मक (रचनावादी) गणितीय कक्षा कक्ष का लक्षण नहीं माना जा सकता है ?",
+    en: "Which of the following can NOT be considered a feature of a constructivist Mathematics classroom ?",
+    optsHi: ["गणित के अधिगम में भाषा और संवादों की भूमिका पर उचित ध्यान दिया जाता है।", "अध्यापक स्वीकार करता है कि दी गई अन्योन्य क्रिया को विभिन्न विद्यार्थी अलग-अलग प्रकार से समझ सकते हैं।", "प्राथमिक स्तर पर आकलन के लिए विषयपरक प्रकार की परीक्षा का उपयोग किया जाता है।", "गणित और दूसरे पाठ्येतर क्षेत्रों के बीच के संबंधों को उजागर किया जाता है।"],
+    optsEn: ["The role of language and dialogue in learning Mathematics is given due attention.", "The teacher acknowledges that students may construct multiple understandings from a given interaction.", "Objective type test items are used as the primary means of assessment.", "Connections between Mathematics and other curricular areas are highlighted."],
+    exp: "वस्तुनिष्ठ (Objective type) परीक्षाओं को आकलन का प्राथमिक माध्यम बनाना रचनावादी कक्षा का लक्षण नहीं है।"
+  },
+  {
+    id: 49, sec: 1, ans: 3,
+    hi: "निम्नलिखित में से कौन से कथन की सहमति गणित के संरचनात्मक (रचनावादी दृष्टिकोण) से की जा सकती है ?",
+    en: "Which of the following statements is in agreement with the constructionist view of Mathematics ?",
+    optsHi: ["गणित तथ्यों को सीखने के बारे में है।", "गणितज्ञों से सच्चाई का आविष्कार अपेक्षित होना चाहिए।", "गणित पूर्णतया विषयपरक है।", "मानसदर्शन गणित का महत्त्वपूर्ण पहलू है।"],
+    optsEn: ["Mathematics is about learning facts.", "Mathematicians are required to discover the 'truths'.", "Mathematics is entirely objective.", "Visualisation is an important aspect of Mathematics."],
+    exp: "मानसदर्शन (Visualisation) रचनावादी गणितीय चिंतन का एक अत्यंत महत्त्वपूर्ण पहलू है।"
+  },
+  {
+    id: 50, sec: 1, ans: 0,
+    hi: "निम्नलिखित में से कौन सा क्रियाकलाप बच्चों में त्रिविम समझ को विकसित करने के लिए अधिक उपयुक्त है ?",
+    en: "Which of the following activities is best suited for the development of spatial understanding among children ?",
+    optsHi: ["बोतल के ऊपरी दृश्य को चित्रित करना।", "मानचित्र पर शहरों का स्थान निर्धारण करना।", "चंद्रमा के उदय होने का समय लिखना।", "संख्याओं को संख्या रेखा पर निरूपित करना।"],
+    optsEn: ["Drawing the top view of a bottle", "Locating cities on a map", "Noting the time of moon rise", "Representing numbers on a number line"],
+    exp: "किसी त्रि-आयामी वस्तु (जैसे बोतल) के ऊपरी दृश्य (Top view) को चित्रित करने से बच्चों में त्रिविम समझ (Spatial understanding) विकसित होती है।"
+  },
+  {
+    id: 51, sec: 1, ans: 0,
+    hi: "गणित के अधिगम के संबंध में निम्नलिखित में से क्या सही नहीं है ?",
+    en: "Which of the following is NOT true with respect to the learning of Mathematics ?",
+    optsHi: ["गणित में उत्कृष्ट प्रदर्शन की प्रतिभा स्वाभाविक होती है।", "अध्यापक के सीखने वालों के प्रति विचारों का अधिगम परिणामों पर प्रभावशाली असर होता है।", "विद्यार्थियों की सामाजिक-आर्थिक पृष्ठभूमि का गणित के निष्पादन पर असर होता है।", "विद्यालय में दिए जाने वाले निर्देशों की भाषा का असर बच्चे के गणित के प्रदर्शन पर हो सकता है।"],
+    optsEn: ["Ability to perform and excel in Mathematics is innate.", "Teachers' beliefs about learners have powerful impact on learning outcomes.", "Students' socio-economic background impacts their performance in Mathematics.", "School's language of instruction can impact a child's performance in Mathematics."],
+    exp: "यह मिथक है कि गणित में उत्कृष्ट प्रदर्शन केवल जन्मजात या स्वाभाविक प्रतिभा से होता है; सही शिक्षण और अभ्यास से सभी गणित सीख सकते हैं।"
+  },
+  {
+    id: 52, sec: 1, ans: 0,
+    hi: "निम्नलिखित शाब्दिक समस्या के प्रकार को पहचानिए।\n“मेरे पास 6 पेंसिल हैं। मनीष के पास मेरे से दो अधिक हैं। मनीष के पास कितनी पेंसिल हैं ?”",
+    en: "Identify the type of the following word problem:\n\"I have 6 pencils. Manish has two more than me. How many pencils does Manish have?\"",
+    optsHi: ["तुलनात्मक जमा", "तुलनात्मक घटा", "व्यवकलित जमा", "व्यवकलित घटा"],
+    optsEn: ["Comparison addition", "Comparison subtraction", "Takeaway addition", "Takeaway subtraction"],
+    exp: "यहाँ दो मात्राओं की तुलना करते हुए जोड़ (6 + 2) किया जा रहा है, अतः यह 'तुलनात्मक जमा' (Comparison addition) है।"
+  },
+  {
+    id: 53, sec: 1, ans: 2,
+    hi: "हिंदू-अरबी गणना-प्रणाली के लिए निम्नलिखित में से कौन सा सही नहीं है ?",
+    en: "Which of the following is NOT true of the Hindu-Arabic system of numeration ?",
+    optsHi: ["एक संख्या में अंक की स्थिति इसका मान बताती है।", "यह योगात्मक प्रकृति का है।", "इसमें आधार 2 की प्रणाली का पालन किया जाता है।", "यह गुणनात्मक प्रकृति का है।"],
+    optsEn: ["The position of a digit in a number dictates its value.", "It is additive in nature.", "It follows the base 2 system.", "It is multiplicative in nature."],
+    exp: "हिंदू-अरबी संख्या प्रणाली में आधार 10 (दशमलव प्रणाली) का पालन होता है, न कि आधार 2 का।"
+  },
+  {
+    id: 54, sec: 1, ans: 2,
+    hi: "प्राथमिक स्तर पर ज्यामिति के अध्यापन के लिए वांछनीय प्रक्रिया पहचानिए।",
+    en: "Identify a desirable practice for teaching Geometry at primary level ?",
+    optsHi: ["प्राथमिक स्तर पर ज्यामिति को सरल मूलभूत आकृतियों की पहचान तक सीमित रखना चाहिए।", "अध्यापक को प्रारंभ में सरल आकृतियों की स्पष्ट परिभाषा देनी चाहिए और उदाहरण दिखाने चाहिए।", "बच्चों को प्रचुर अवसर दिए जाने चाहिए कि वे दिक्स्थान की अंतर्दशी समझ को विकसित कर सकें।", "प्राथमिक स्तर पर व्यापक ज्यामितीय शब्दसंग्रह का विकास करना उद्देश्य नहीं होना चाहिए।"],
+    optsEn: ["Geometry at primary level should be limited to recognition of simple basic shapes.", "The teacher should begin by giving clear definitions of simple shapes and showing examples.", "Children should be given ample opportunities to develop an intuitive understanding of space.", "Developing extensive geometric vocabulary need not be an objective at primary level."],
+    exp: "प्राथमिक स्तर पर बच्चों को दिक्स्थान (Space) की अंतर्दर्शी समझ विकसित करने के प्रचुर अवसर देने चाहिए।"
+  },
+  {
+    id: 55, sec: 1, ans: 1,
+    hi: "निम्नलिखित में से क्या गणितीय तर्कणा का सूचक है ?",
+    en: "Which of the following is an indicator of mathematical reasoning ?",
+    optsHi: ["गणितीय संकल्पनाओं की परिभाषा देने की क्षमता", "गणितीय प्रक्रिया की तर्कसंगतता देने की क्षमता", "परिकलन में निपुणता की क्षमता", "विभिन्न परिस्थितियों में सही सूत्रों को स्मरण करने की क्षमता।"],
+    optsEn: ["Ability to provide definitions of mathematical concepts.", "Ability to provide a justification for a mathematical procedure.", "Ability to calculate efficiently.", "Ability to recall the correct formulae in different situations."],
+    exp: "किसी गणितीय प्रक्रिया के पीछे तर्कसंगत कारण या औचित्य (Justification) दे पाना गणितीय तर्कणा का प्रमुख सूचक है।"
+  },
+  {
+    id: 56, sec: 1, ans: 1,
+    hi: "सुपर बाज़ार में सब्जियों की मूल्य सूची निम्नलिखित है :\nसंजय ने ½ kg टमाटर, 1 kg आलू, ½ kg गाजर, 250 g मिर्च और 6 नींबू खरीदे। उसने बिल क्लर्क को काउंटर पर ₹200 का नोट दिया। उसे कितने रुपये वापिस मिलेंगे ?",
+    en: "The price list of vegetables in a super market is given as follows :\nSanjay buys ½ kg tomatoes, 1 kg potatoes, ½ kg carrot, 250 g chillies and 6 lemons. He gives a note of ₹200 to the bill clerk at the counter. How much money will he get back ?",
+    optsHi: ["₹112.50", "₹87.50", "₹86.50", "₹97.50"],
+    optsEn: ["₹112.50", "₹87.50", "₹86.50", "₹97.50"],
+    exp: "टमाटर (½ kg) = ₹20; आलू (1 kg) = ₹12.50; गाजर (500 g) = ₹40; मिर्च (250 g) = ₹25; नींबू (6 नग) = ₹15। कुल बिल = ₹112.50। वापस मिले = 200 − 112.50 = ₹87.50।",
+    table: `<table class="data-tbl"><tr><th>वस्तु (Item)</th><th>मात्रा (Quantity)</th><th>मूल्य (Price ₹)</th></tr><tr><td>टमाटर (Tomato)</td><td>1 kg</td><td>40</td></tr><tr><td>आलू (Potato)</td><td>2 kg</td><td>25</td></tr><tr><td>गाजर (Carrot)</td><td>250 g</td><td>20</td></tr><tr><td>लौकी (Bottlegourd)</td><td>1 kg</td><td>10</td></tr><tr><td>मिर्च (Chillies)</td><td>100 g</td><td>10</td></tr><tr><td>नींबू (Lemon)</td><td>4 नग (pieces)</td><td>10</td></tr></table>`
+  },
+  {
+    id: 57, sec: 1, ans: 0,
+    hi: "• मैं एक दो अंकों की संख्या हूँ।\n• दहाई के स्थान पर अंक और इकाई के स्थान पर अंक क्रमिक अभाज्य संख्याएँ हैं।\n• अंकों का योग 3 और 4 का गुणज है।\nसंख्या है :",
+    en: "• I am a 2 digit number.\n• The digit in tens place and the digit in units place are consecutive prime numbers.\n• The sum of digits is multiple of 3 and 4.\nThe number is",
+    optsHi: ["57", "23", "35", "13"],
+    optsEn: ["57", "23", "35", "13"],
+    exp: "5 और 7 क्रमिक अभाज्य संख्याएँ हैं तथा उनका योग 5 + 7 = 12 है, जो 3 और 4 दोनों का गुणज है।"
+  },
+  {
+    id: 58, sec: 1, ans: 1,
+    hi: "एक रेलवे स्टेशन पर कार पार्किंग की पार्किंग दर निम्न रूप से चित्रित की गई है :\nराजीव ने अपनी कार को 7.00 a.m. पर पार्क किया और उसे उसी दिन ही लेने वह 4.30 p.m. पर आया। उसे कितने रुपए का भुगतान करना होगा ?",
+    en: "The parking rates of car in a railway station parking are depicted as follows :\nRajeev parks his car at 7.00 a.m. and comes back to pick it up at 4.30 p.m. on the same day. How much money does he have to pay ?",
+    optsHi: ["₹135", "₹150", "₹130", "₹100"],
+    optsEn: ["₹135", "₹150", "₹130", "₹100"],
+    exp: "7.00 a.m. से 4.30 p.m. तक कुल समय = 9 घंटे 30 मिनट (8 घंटे से ऊपर और 12 घंटे तक के स्लैब में), अतः शुल्क = ₹150।",
+    table: `<table class="data-tbl"><tr><th>समय अवधि (Duration)</th><th>पार्किंग दर (Rate)</th></tr><tr><td>(a) 2 घण्टे तक (Upto 2 hrs)</td><td>₹50</td></tr><tr><td>(b) 2 घण्टे से ऊपर और 5 घण्टे तक (More than 2 hrs and upto 5 hrs)</td><td>₹75</td></tr><tr><td>(c) 5 घण्टे के पश्चात 8 घण्टे तक (After 5 hrs upto 8 hrs)</td><td>₹10 प्रति अतिरिक्त घण्टा (per extra hour)</td></tr><tr><td>(d) 8 घण्टे से ऊपर और 12 घण्टे तक (More than 8 hrs and upto 12 hrs)</td><td>₹150</td></tr><tr><td>(e) 12 घण्टे से ऊपर और 24 घंटे तक (More than 12 hrs and upto 24 hrs)</td><td>₹250</td></tr></table>`
+  },
+  {
+    id: 59, sec: 1, ans: 2,
+    hi: "आरोही क्रम में व्यवस्थित करने पर निम्नलिखित में से कौन सी संख्या तृतीय स्थान पर होगी ?\n7.07, 7.70, 7.707, 7.007, 0.77",
+    en: "Which of the following is at third place when the numbers are arranged in ascending order ?\n7.07, 7.70, 7.707, 7.007, 0.77",
+    optsHi: ["7.70", "7.007", "7.07", "7.707"],
+    optsEn: ["7.70", "7.007", "7.07", "7.707"],
+    exp: "आरोही क्रम: 0.77 < 7.007 < 7.07 < 7.70 < 7.707। तृतीय स्थान पर 7.07 है।"
+  },
+  {
+    id: 60, sec: 1, ans: 3,
+    hi: "एक पाँच अंकों की संख्या में, दहाई के स्थान का अंक 8, इकाई के स्थान का अंक दहाई के स्थान के अंक का एक-चौथाई, हज़ार के स्थान का अंक 0, सौवें स्थान का अंक इकाई के स्थान का दुगुना और दस हज़ारवें स्थान का अंक इकाई के स्थान का तिगुना है। संख्या क्या है ?",
+    en: "In a five digit number, the digit at ten's place is 8, digit at units place is one-fourth of the digit at ten's place, the digit at thousands place is 0, digit at hundreds place is twice that of units place and the digit at ten thousands place is thrice the digit at unit's place. What is the number ?",
+    optsHi: ["64082", "64028", "46028", "60482"],
+    optsEn: ["64082", "64028", "46028", "60482"],
+    exp: "दहाई = 8, इकाई = 8/4 = 2, सैकड़ा = 2×2 = 4, हज़ार = 0, दस हज़ार = 3×2 = 6। अतः संख्या 60482 है।"
+  },
+
+  // ==================== PART III: EVS (Q. 61 - 90) ====================
+  {
+    id: 61, sec: 2, ans: 2,
+    hi: "कोई व्यक्ति 29 नवम्बर, 2019 को एक एक्सप्रेस ट्रेन में सूरत (गुजरात) से नगरकोइल (केरल) जाने के लिए बैठा। यह ट्रेन सूरत से 19.45 बजे चली और 1 दिसम्बर, 2019 को 11.45 बजे नगरकोइल पहुँची। यदि सूरत से नगरकोइल के बीच ट्रेन-मार्ग की दूरी 2120 km है, तो इस यात्रा में ट्रेन की औसत चाल थी –",
+    en: "A person boarded an express train on 29th November, 2019 at Surat (Gujarat) for Nagarcoil (Kerala). The train departed from Surat at 19:45 hours and reached Nagarcoil at 11:45 hours on 1st December, 2019. If the distance between Surat and Nagarcoil by train route is nearly 2120 km, the average speed of the train during this journey was",
+    optsHi: ["132.5 km/h", "60 km/h", "53 km/h", "45 km/h"],
+    optsEn: ["132.5 km/h", "60 km/h", "53 km/h", "45 km/h"],
+    exp: "29 नवम्बर 19:45 से 1 दिसम्बर 11:45 तक कुल समय = 40 घंटे। औसत चाल = 2120 / 40 = 53 km/h।"
+  },
+  {
+    id: 62, sec: 2, ans: 3,
+    hi: "निम्नलिखित में से कौन अन्तर्राष्ट्रीय ख्याति प्राप्त वेट लिफ्टर है ?",
+    en: "Which one of the following is a weight lifter of international fame ?",
+    optsHi: ["सुनीता विलियम्स", "बछेन्द्री पाल", "सूर्यमणि", "कर्णम मल्लेश्वरी"],
+    optsEn: ["Sunita Williams", "Bachhendri Pal", "Suryamani", "Karnam Malleshwari"],
+    exp: "कर्णम मल्लेश्वरी आंध्र प्रदेश की प्रसिद्ध अंतर्राष्ट्रीय भारोत्तोलक (Weightlifter) हैं।"
+  },
+  {
+    id: 63, sec: 2, ans: 3,
+    hi: "नीचे दिया गया कौन सा एक समूह जड़ों का है ?",
+    en: "Which one of the following is a group of roots ?",
+    optsHi: ["चुकन्दर, आलू, अदरक", "गाजर, हल्दी, अदरक", "शकरकन्दी, मूली, हल्दी", "गाजर, चुकन्दर, मूली"],
+    optsEn: ["Beetroot, Potato, Ginger", "Carrot, Turmeric, Ginger", "Sweet Potato, Radish, Turmeric", "Carrot, Beetroot, Radish"],
+    exp: "गाजर, चुकन्दर और मूली तीनों जड़ें (Roots) हैं, जबकि आलू, अदरक व हल्दी तने हैं।"
+  },
+  {
+    id: 64, sec: 2, ans: 1,
+    hi: "'रेगिस्तानी ओक' नाम का एक पेड़ है, जो पाया जाता है",
+    en: "Desert Oak is a tree which is found in",
+    optsHi: ["आबू धाबी में", "ऑस्ट्रेलिया में", "राजस्थान के रेगिस्तानों में", "संयुक्त अरब अमीरात के रेगिस्तानों में"],
+    optsEn: ["Abu Dhabi", "Australia", "desert of Rajasthan", "the desert of UAE"],
+    exp: "रेगिस्तानी ओक (Desert Oak) ऑस्ट्रेलिया के शुष्क क्षेत्रों में पाया जाता है और इसके तने में पानी जमा रहता है।"
+  },
+  {
+    id: 65, sec: 2, ans: 0,
+    hi: "नीपेन्थिस, वह पौधा जो शिकार करता है, के विषय में नीचे दिए गए कथनों पर विचार कीजिए :\nA. यह पौधा ऑस्ट्रेलिया, इण्डोनेशिया और भारत में मेघालय में पाया जाता है।\nB. इसका आकार घड़े जैसा होता है और इसका मुँह एक पत्ती से ढका होता है।\nC. यह केवल छोटे कीड़े-मकोड़ों को फंसाकर उनका शिकार कर सकता है।\nD. यह छोटे कीड़े-मकोड़ों को खींचने के लिए मोहक आवाज़ निकालता है जो इसमें फंस जाते हैं और बाहर नहीं निकल पाते।\nइनमें सही कथन हैं -",
+    en: "Consider the following statements about Nepenthese, a plant which hunts.\nA. This plant is found in Australia, Indonesia and Meghalaya in India.\nB. It has a pitcher-like shape and the mouth is covered by a leaf.\nC. It can trap and eat only small insects.\nD. It emits a pleasant sound to attract small insects which get trapped and cannot get out.\nThe correct statements are",
+    optsHi: ["केवल A और B", "केवल A और C", "केवल B और D", "A, B और C"],
+    optsEn: ["A and B only", "A and C only", "B and D only", "A, B and C"],
+    exp: "घटपर्णी (Nepenthes) मेघालय, इंडोनेशिया व ऑस्ट्रेलिया में पाया जाता है; यह कीड़ों के साथ-साथ मेंढक व चूहों का भी शिकार करता है तथा आवाज़ नहीं बल्कि खुशबू निकालता है।"
+  },
+  {
+    id: 66, sec: 2, ans: 3,
+    hi: "भारत की आज़ादी से पहले महात्मा गांधी ने जिस दांडी के समुद्र तट तक अपनी प्रसिद्ध यात्रा की थी वह भारत के नीचे दिए गए किस राज्य में स्थित है ?",
+    en: "In which one of the following states of India is Dandi seashore located where Mahatma Gandhi did his famous march before independence ?",
+    optsHi: ["आंध्रप्रदेश", "कर्नाटक", "महाराष्ट्र", "गुजरात"],
+    optsEn: ["Andhra Pradesh", "Karnataka", "Maharashtra", "Gujarat"],
+    exp: "दांडी समुद्र तट गुजरात राज्य के नवसारी जिले में स्थित है, जहाँ 1930 में नमक सत्याग्रह हुआ था।"
+  },
+  {
+    id: 67, sec: 2, ans: 1,
+    hi: "उच्च ज्वर (तेज बुखार) के साथ कंपकंपी जिसका उपचार सिंकोना पेड़ की छाल से किया जा सकता है, वह है -",
+    en: "High fever with shiver which can be treated with the bark of Cinchona tree is",
+    optsHi: ["मियादी बुखार", "मलेरिया", "चिकनगुनिया", "डेंगू"],
+    optsEn: ["typhoid", "malaria", "chikungunya", "dengue"],
+    exp: "मलेरिया के उपचार में सिनकोना पेड़ की छाल से बनी कुनैन (Quinine) औषधि का उपयोग किया जाता है।"
+  },
+  {
+    id: 68, sec: 2, ans: 1,
+    hi: "किसी डॉक्टर का घर X पर स्थित है तथा उसका अस्पताल Y पर स्थित है। डॉक्टर के घर से अस्पताल जाने के लिए कोई सीधी सड़क नहीं है। अतः डॉक्टर पहले A पर जाते हैं जो X के ठीक पूर्व में 600 m की दूरी पर है, फिर वह B पर जाते हैं जो A के ठीक दक्षिण में 450 m की दूरी पर है, फिर वह C पर जाते हैं जो B के ठीक पश्चिम में 120 m की दूरी पर है और अन्त में वह Y पर अपने अस्पताल पहुँचते हैं जो C के ठीक उत्तर में 90 m की दूरी पर है। अस्पताल के सापेक्ष डॉक्टर के घर की सही दिशा क्या है ?",
+    en: "A doctor is located at X and his hospital is located at Y. There is no straight lane from the doctor's house to the hospital. So, the doctor first goes to A which is 600 m due east of X, then goes to B which is 450 m due south of A, then to C which is 120 m due west of B and finally reaches the hospital at Y which is 90 m due north of C. With respect to the hospital the correct direction of the doctors house is",
+    optsHi: ["उत्तर-पूर्व", "उत्तर-पश्चिम", "दक्षिण-पूर्व", "दक्षिण-पश्चिम"],
+    optsEn: ["north-east", "north-west", "south-east", "south-west"],
+    exp: "X से Y पूर्व में (600-120 = 480 m) तथा दक्षिण में (450-90 = 360 m) है। अतः अस्पताल Y के सापेक्ष घर X उत्तर-पश्चिम (North-west) दिशा में है।"
+  },
+  {
+    id: 69, sec: 2, ans: 1,
+    hi: "'चेराओ' नाच कहाँ के लोग करते हैं ?",
+    en: "\"Cheraw\" is the dance form of the people of",
+    optsHi: ["झारखण्ड", "मिजोरम", "मणिपुर", "मेघालय"],
+    optsEn: ["Jharkhand", "Mizoram", "Manipur", "Meghalaya"],
+    exp: "'चेराओ' (बाँस नृत्य) मिजोरम का प्रसिद्ध पारंपरिक नृत्य है।"
+  },
+  {
+    id: 70, sec: 2, ans: 3,
+    hi: "तमिलनाडु के निकटवर्ती राज्य हैं -",
+    en: "Neighbouring states of Tamil Nadu are",
+    optsHi: ["आंध्र प्रदेश, उड़ीसा, कर्नाटक", "केरल, आंध्र प्रदेश, महाराष्ट्र", "कर्नाटक, छत्तीसगढ़, केरल", "आंध्र प्रदेश, केरल, कर्नाटक"],
+    optsEn: ["Andhra Pradesh, Odisha, Karnataka", "Kerala, Andhra Pradesh, Maharashtra", "Karnataka, Chhattisgarh, Kerala", "Andhra Pradesh, Kerala, Karnataka"],
+    exp: "तमिलनाडु की सीमा आंध्र प्रदेश, केरल और कर्नाटक राज्यों से लगती है।"
+  },
+  {
+    id: 71, sec: 2, ans: 3,
+    hi: "NCF-2005 के अनुसार निम्नलिखित में से क्या प्राथमिक स्तर पर पर्यावरण अध्ययन शिक्षण का उद्देश्य नहीं होना चाहिए ?",
+    en: "Which one of the following should NOT be the objective of teaching EVS at primary level as per NCF-2005 ?",
+    optsHi: [
+      "विशेषतः प्राकृतिक पर्यावरण के प्रति बच्चे की जिज्ञासा एवं सृजनात्मकता को बढ़ावा देना।",
+      "अवलोकन, वर्गीकरण और निष्कर्ष निकालने आदि प्रक्रियाओं के माध्यम से बुनियादी संज्ञानात्मक और गत्यात्मक कौशल प्राप्त करने के लिए खोजबीन से जुड़ी और हाथों से करने वाले कार्यों में बच्चों को संलग्न करना।",
+      "प्राकृतिक, सांस्कृतिक व सामाजिक पर्यावरण के बीच संबंधों को पहचानने व समझने में बच्चों को प्रशिक्षित करना।",
+      "पर्यावरणीय समझ के द्वारा बच्चों में सटीक संख्यात्मक कौशलों का विकास करना।"
+    ],
+    optsEn: [
+      "To nurture the curiosity and creativity of the child particularly in relation to the natural environment.",
+      "To engage the child in exploratory and hands on activities to acquire basic cognitive and psychomotor skills through observation, classification, inference, etc.",
+      "To train children to locate and comprehend relationships between the natural, social and cultural environment.",
+      "To develop precise quantitative skills among children through understanding of environmental issues."
+    ],
+    exp: "सटीक संख्यात्मक कौशलों का विकास गणित शिक्षण का उद्देश्य है, न कि प्राथमिक स्तर पर पर्यावरण अध्ययन का।"
+  },
+  {
+    id: 72, sec: 2, ans: 1,
+    hi: "पर्यावरण अध्ययन कक्षाओं III से V के लिए एक विषय क्षेत्र है, जो संकलित करता है",
+    en: "EVS for classes-III to V is a subject area which integrates -",
+    optsHi: [
+      "विज्ञान की अवधारणाओं और मुद्दों को।",
+      "पर्यावरण शिक्षा, सामाजिक अध्ययन और विज्ञान की अवधारणाओं और मुद्दों को।",
+      "विज्ञान और सामाजिक विज्ञान की अवधारणाओं और मुद्दों को।",
+      "पर्यावरणीय शिक्षा और विज्ञान की अवधारणाओं और मुद्दों को।"
+    ],
+    optsEn: [
+      "the concepts and issues of Science.",
+      "the concepts and issues of Science, Social studies and Environmental education.",
+      "the concepts and issues of Social science and Science.",
+      "the concepts and issues of Science and Environmental education."
+    ],
+    exp: "कक्षा 3 से 5 तक का EVS विज्ञान, सामाजिक अध्ययन और पर्यावरण शिक्षा की अवधारणाओं को एकीकृत करता है।"
+  },
+  {
+    id: 73, sec: 2, ans: 1,
+    hi: "निम्नलिखित में से क्या पर्यावरण अध्ययन के संदर्भ में सही है ?",
+    en: "Which of the following is true w.r.t. EVS ?",
+    optsHi: [
+      "पर्यावरण अध्ययन एक विषय है जो I से V तक की कक्षाओं में पढ़ाया जाता है।",
+      "I से II की कक्षाओं के लिए, भाषा और गणित के माध्यम से पर्यावरण अध्ययन पढ़ाया जाता है।",
+      "II, III और IV की कक्षाओं के लिए पर्यावरण अध्ययन से जुड़े मुद्दों को भाषा और गणित के माध्यम से पढ़ाया जाता है।",
+      "I से II तक की कक्षाओं के लिए पर्यावरण अध्ययन से जुड़े मुद्दे विज्ञान और सामाजिक-विज्ञान के द्वारा पढ़ाये जाते हैं।"
+    ],
+    optsEn: [
+      "EVS is a subject taught from classes I to V.",
+      "For classes I and II, EVS is taught through language and Mathematics.",
+      "For classes II, III and IV, issues and concerns of EVS are taught through language and Mathematics.",
+      "For classes I and II, concerns and issues of EVS are taught through Science and Social science."
+    ],
+    exp: "कक्षा 1 और 2 में पर्यावरण अध्ययन की अलग पाठ्यपुस्तक नहीं होती; इसे भाषा और गणित के माध्यम से एकीकृत रूप में पढ़ाया जाता है।"
+  },
+  {
+    id: 74, sec: 2, ans: 2,
+    hi: "बच्चों को पर्यावरण अध्ययन को सीखने के लिए खोजने के द्वारा पर्याप्त समय दिया जाता है यह इंगित करता है, कि",
+    en: "Children get lot of space to learn EVS through exploration. This indicates that",
+    optsHi: ["पर्यावरण अध्ययन याद करके सीखा जाता है।", "पर्यावरण अध्ययन सूचनाओं के द्वारा सीखा जाता है।", "पर्यावरण अध्ययन बाल-केन्द्रित है।", "पर्यावरण अध्ययन शिक्षक केन्द्रित है।"],
+    optsEn: ["EVS is learnt through rote.", "EVS is learnt through information.", "EVS is child centred.", "EVS is teacher centred."],
+    exp: "खोजबीन (Exploration) के लिए पर्याप्त स्थान देना दर्शाता है कि पर्यावरण अध्ययन पूर्णतः बाल-केंद्रित (Child-centred) है।"
+  },
+  {
+    id: 75, sec: 2, ans: 2,
+    hi: "निम्नलिखित में से कौन सा पर्यावरण अध्ययन पाठ्यक्रम के सुझावित प्रकरणों का उपप्रकरण है ?",
+    en: "Which of the following is a subtheme under the theme suggested in the EVS syllabus ?",
+    optsHi: ["परिवार और मित्र", "भोजन", "जानवर", "हम चीजें कैसे बनाते हैं ?"],
+    optsEn: ["Family and Friends", "Food", "Animals", "Things we make and do"],
+    exp: "'परिवार और मित्र' मुख्य थीम है, जिसके अंतर्गत 'जानवर' (Animals) और 'पौधे' उप-थीम (Subtheme) हैं।"
+  },
+  {
+    id: 76, sec: 2, ans: 0,
+    hi: "निम्नलिखित में से क्या पर्यावरण अध्ययन के शिक्षक के लिए वांछनीय गतिविधि है ?",
+    en: "Which of the following is a desirable practice for an EVS teacher ?",
+    optsHi: [
+      "विभिन्न कक्षाओं के बहुसांस्कृतिक क्षेत्रों को संबोधित करना।",
+      "पर्यावरण अध्ययन की अवधारणाओं से संबंधित महत्त्वपूर्ण सूचनाओं को बच्चों को देने के लिए प्रेरित करना।",
+      "पर्यावरण अध्ययन के छः प्रकरणों का रेखीय आयोजन करना।",
+      "केवल पाठ्य-पुस्तकों पर आश्रित रहना।"
+    ],
+    optsEn: [
+      "Addressing multicultural dimensions of diverse classrooms.",
+      "Encouraging children to provide important information related to the concepts of EVS.",
+      "Linear arrangement of six themes of EVS.",
+      "Relying only in textbooks."
+    ],
+    exp: "विविध कक्षाओं के बहुसांस्कृतिक आयामों को संबोधित करना एक समावेशी EVS शिक्षक के लिए वांछनीय गतिविधि है।"
+  },
+  {
+    id: 77, sec: 2, ans: 0,
+    hi: "निम्नलिखित में से क्या पर्यावरण अध्ययन में बच्चों के द्वारा ज्ञान की रचना में महत्त्वपूर्ण है ?\nA. बच्चों का सक्रिय भाग लेना\nB. बच्चों के समुदाय के सदस्य\nC. पर्यावरण अध्ययन की पाठ्य-पुस्तकें\nD. पर्यावरण अध्ययन की पाठ्य-पुस्तक में दी गई व्याख्या और परिभाषा",
+    en: "Which of the following is/are important in constructing knowledge in EVS by the children ?\nA. Active participation of children.\nB. Community members of children\nC. Text books of EVS\nD. Description and definition given in the textbook of EVS",
+    optsHi: ["A, B और C", "केवल A और C", "A, C और D", "केवल C"],
+    optsEn: ["A, B and C", "A and C only", "A, C and D", "C only"],
+    exp: "बच्चों की सक्रिय भागीदारी, समुदाय के सदस्य और पाठ्यपुस्तकें ज्ञान निर्माण में सहायक हैं (परिभाषाएँ रटना नहीं)।"
+  },
+  {
+    id: 78, sec: 2, ans: 1,
+    hi: "बच्चों को पर्यावरण अध्ययन सीखने में प्रभावशाली तरीके से जोड़ा जा सकता है\nA. वृत्तांत\nB. कहानियाँ\nC. शिक्षक के द्वारा अवधारणाओं की प्रभावशाली व्याख्या\nD. शिक्षक के द्वारा अवधारणाओं का प्रभावशाली प्रदर्शन और व्याख्या",
+    en: "Children can be effectively engaged in EVS learning through\nA. Narratives\nB. Stories\nC. Effective explanation of concepts by the teacher\nD. Effective demonstration and explanation of concepts by the teacher",
+    optsHi: ["A, C, D", "केवल A और B", "केवल C और D", "A, B और C"],
+    optsEn: ["A, C, D", "A and B only", "C and D only", "A, B and C"],
+    exp: "प्राथमिक स्तर पर वृत्तांत (Narratives) और कहानियाँ (Stories) बच्चों को पर्यावरण अध्ययन से जोड़ने के सर्वाधिक प्रभावी साधन हैं।"
+  },
+  {
+    id: 79, sec: 2, ans: 3,
+    hi: "पर्यावरण अध्ययन के शिक्षक के द्वारा बच्चों को जानवरों का अवलोकन और उनका चित्र बनाने को प्रेरित करने का उद्देश्य है\nA. बच्चों में सृजनात्मकता का विकास करना।\nB. बच्चों में अवलोकन और रचना कौशलों का विकास करना।\nC. बच्चों में सौंदर्यगत् संवेदना का विकास करना।",
+    en: "Objective/s of EVS teacher who encourages his/her children to observe animals and make pictures on their own is/are to\nA. Develop creativity of children\nB. Develop observation and design skills of children\nC. Develop aesthetic sense of children",
+    optsHi: ["केवल A", "केवल A और C", "केवल B", "A, B और C"],
+    optsEn: ["A only", "A and C only", "B only", "A, B and C"],
+    exp: "जानवरों का अवलोकन करके चित्र बनाने से सृजनात्मकता, अवलोकन-रचना कौशल और सौंदर्यबोध तीनों का विकास होता है।"
+  },
+  {
+    id: 80, sec: 2, ans: 2,
+    hi: "पर्यावरण अध्ययन में शिल्पकला और चित्रकला को समूह में करके सीखने पर बल दिया जाता है क्योंकि -\nA. कक्षा की अनुशासनहीनता को रोकने के लिए समूह में सीखना शिक्षकों के लिए एक आसान और बहुत प्रभावशाली युक्ति है।\nB. समूह में सीखना सहपाठी द्वारा सीखने को प्रोत्साहित करता है।\nC. समूह में सीखना कक्षा में सामाजिक अन्तः क्रिया को बेहतर करता है।\nD. समूह में सीखना पर्यावरण अध्ययन के पाठ्यक्रम को समय पर पूरा करने में सहायता करता है।",
+    en: "In EVS learning of crafts and arts while working in groups, is encouraged because\nA. Group learning is easier and very effective strategy for teachers to tackle the problem of indiscipline of the class.\nB. Group learning promotes peer learning.\nC. Group learning improves social interactions.\nD. Group learning help in completing the syllabus of EVS in time.",
+    optsHi: ["केवल A और D", "केवल B और D", "केवल B और C", "केवल C और D"],
+    optsEn: ["A and D only", "B and D only", "B and C only", "C and D only"],
+    exp: "समूह में कार्य करने से सहपाठी अधिगम (Peer learning) तथा सामाजिक अंतःक्रिया (Social interaction) बेहतर होती है।"
+  },
+  {
+    id: 81, sec: 2, ans: 2,
+    hi: "निम्नलिखित में से क्या पर्यावरण अध्ययन को सीखने का सबसे प्रभावशाली संसाधन है ?\nA. परिवार के सदस्य\nB. समुदाय के सदस्य\nC. समाचार-पत्र\nD. कक्षा",
+    en: "Which of the following is/are the most effective resource for EVS learning ?\nA. Family members\nB. Members of the community\nC. Newspapers\nD. Classroom",
+    optsHi: ["केवल D", "केवल C और D", "A, B और C", "केवल A और B"],
+    optsEn: ["D only", "C and D only", "A, B and C", "A and B only"],
+    exp: "परिवार के सदस्य, समुदाय के सदस्य और समाचार-पत्र वास्तविक जीवन से जुड़े प्रभावशाली EVS संसाधन हैं।"
+  },
+  {
+    id: 82, sec: 2, ans: 3,
+    hi: "निम्नलिखित सीखने के कौन से सिद्धांत का पर्यावरण अध्ययन में अनुसरण होता है ?",
+    en: "Which of the following principle of learning is followed in EVS ?",
+    optsHi: ["वैश्विक से स्थानीय", "अमूर्त से मूर्त", "अज्ञात से ज्ञात", "ज्ञात से अज्ञात"],
+    optsEn: ["Global to local", "Abstract to concrete", "Unknown to known", "Known to unknown"],
+    exp: "पर्यावरण अध्ययन में 'ज्ञात से अज्ञात' (Known to unknown) और 'स्थानीय से वैश्विक' शिक्षण सूत्र का अनुसरण किया जाता है।"
+  },
+  {
+    id: 83, sec: 2, ans: 3,
+    hi: "निम्नलिखित में से कौन सा पर्यावरण अध्ययन में सीखने का रचनात्मक आकलन का साधन नहीं है ?",
+    en: "Which of the following is NOT a tool for Formative Assessment of learning in EVS ?",
+    optsHi: ["पोर्टफोलियो", "क्रम निर्धारण मापनी", "वर्णन अभिलेख", "वार्षिक उपलब्धि परीक्षण"],
+    optsEn: ["Portfolio", "Rating scale", "Anecdotal records", "Annual achievement test"],
+    exp: "वार्षिक उपलब्धि परीक्षण योगात्मक आकलन (Summative assessment) का उपकरण है, रचनात्मक आकलन का नहीं।"
+  },
+  {
+    id: 84, sec: 2, ans: 0,
+    hi: "निम्नलिखित में से किसको पर्यावरण अध्ययन में बच्चों के आकलन में दूर करना चाहिए ?",
+    en: "Which of the following should be avoided while assessing children in EVS ?",
+    optsHi: [
+      "बच्चों के उत्तरों को सही या गलत में आँकना।",
+      "कक्षा V के EVS पाठ्यपुस्तक में प्रत्येक पाठ के अंत में दिए गए 'आज हमने क्या सीखा' पर चर्चा।",
+      "आकलन के संकेतकों का उपयोग।",
+      "बच्चों के सीखने के गुणात्मक आकलन।"
+    ],
+    optsEn: [
+      "Judging the answers given by children in terms of right or wrong.",
+      "Discuss \"What we have learnt\" given at the end of each chapter of EVS textbook of class V",
+      "Use indicators for assessment",
+      "Qualitative assessment of children's learning"
+    ],
+    exp: "बच्चों के उत्तरों को केवल 'सही या गलत' के रूप में आँकने से बचना चाहिए क्योंकि इससे उनकी अभिव्यक्ति बाधित होती है।"
+  },
+  {
+    id: 85, sec: 2, ans: 2,
+    hi: "एक कक्षा V की शिक्षक एक क्रियाकलाप का संचालन करती है जिसमें वह कक्षा के बच्चों से फर्श पर चीनी के कुछ दाने डालने को कहती है और उनको चींटियों के आने का इंतजार करने को कहती है।\nबच्चों को इस क्रियाकलाप से अर्थपूर्ण सीखने को मिल सकता है यदि शिक्षक -",
+    en: "A teacher of class V conducts an activity in which she asks her children to drop some sugar on the ground and asks them to wait until the ants come there. Children can be given meaningful learning from this activity if teacher",
+    optsHi: [
+      "बच्चों को क्रियाकलाप का अवलोकन करने को प्रेरित करती है।",
+      "बच्चों को अपने अनुभव साझा करने को प्रेरित करती है।",
+      "बच्चों को क्रियाकलाप का अवलोकन, अनुभव साझा और उस पर चर्चा करने को प्रेरित करती है।",
+      "बच्चों को क्रियाकलाप से संबंधित प्रश्नों को घर से करने को प्रेरित करती है।"
+    ],
+    optsEn: [
+      "encourages her/his children to observe the activity",
+      "encourages his/her children to share their experiences",
+      "encourages her/his children to observe, share their experiences followed by discussion on the activity.",
+      "encourages her/his children to answer the questions at their home related to the activity."
+    ],
+    exp: "अवलोकन, अनुभव साझा करने और उस पर चर्चा करने से क्रियाकलाप सर्वाधिक अर्थपूर्ण बनता है।"
+  },
+  {
+    id: 86, sec: 2, ans: 1,
+    hi: "नीचे दी गयी सूची पर विचार कीजिए :\nकछुआ, घड़ियाल, कौआ, बत्तख, मछली\nइस सूची में से निम्न में से कौन सा दूसरों से भिन्न है ?",
+    en: "Consider the following list :\nTortoise, Crocodile, Crow, Duck, Fish\nIn this list which one of the following is different from the others ?",
+    optsHi: ["मछली", "कौआ", "घड़ियाल", "कछुआ"],
+    optsEn: ["Fish", "Crow", "Crocodile", "Tortoise"],
+    exp: "कछुआ, घड़ियाल, बत्तख और मछली जल से संबंधित जीव हैं, जबकि कौआ पेड़ पर रहने वाला स्थलीय पक्षी है।"
+  },
+  {
+    id: 87, sec: 2, ans: 1,
+    hi: "कॉलम-I (शहर/राज्य) का कॉलम-II (अत्यधिक पसन्द का भोजन) से सही मिलान है :",
+    en: "The correct match of term of Column-I with that of Column-II is :",
+    optsHi: ["A-V; B-II; C-III; D-IV", "A-V; B-I; C-II; D-III", "A-V; B-III; C-II; D-I", "A-III; B-II; C-IV; D-I"],
+    optsEn: ["A-V; B-II; C-III; D-IV", "A-V; B-I; C-II; D-III", "A-V; B-III; C-II; D-I", "A-III; B-II; C-IV; D-I"],
+    exp: "हाँगकांग: पकाया हुआ साँप (लिंग-हू-फेन); केरल: उबला टैपिओका; कश्मीर: सरसों के तेल में बनी मछली; गोवा: नारियल के तेल में बनी समुद्री मछली।",
+    table: `<table class="data-tbl"><tr><th>कॉलम - I (Column-I)</th><th>कॉलम - II (Column-II)</th></tr><tr><td>A. हाँगकांग (Hongkong)</td><td>I. किसी भी करी के साथ उबला टैपिओका (Boiled tapioca with any curry)</td></tr><tr><td>B. केरल (Kerala)</td><td>II. सरसों के तेल में बनी मछली (Fish cooked in mustard oil)</td></tr><tr><td>C. कश्मीर (Kashmir)</td><td>III. नारियल के तेल में बनी समुन्दर की मछली (Sea fish cooked in coconut oil)</td></tr><tr><td>D. गोआ (Goa)</td><td>IV. छोले-भटूरे (Chholay Bhature)</td></tr><tr><td></td><td>V. पकाया हुआ साँप (Cooked Snakes)</td></tr></table>`
+  },
+  {
+    id: 88, sec: 2, ans: 3,
+    hi: "नीचे दिए गए पक्षियों की कौन सी प्रजाति झटके से अपनी गर्दन आगे-पीछे करती है ?",
+    en: "Which one of the following bird's species moves its neck back and forth with a jerk.",
+    optsHi: ["उल्लू", "कौआ", "बसन्त गौरी", "मैना"],
+    optsEn: ["Owl", "Crow", "Barbet", "Mynah"],
+    exp: "मैना झटके से अपनी गर्दन आगे-पीछे करती है, जबकि उल्लू अपनी गर्दन काफी हद तक पीछे घुमा सकता है।"
+  },
+  {
+    id: 89, sec: 2, ans: 2,
+    hi: "घरों के नीचे दिए गए विवरणों पर विचार कीजिए :\nA. राजस्थान में गाँव के लोग मिट्टी के घरों, जिनकी छतें कंटीली झाड़ियों की होती हैं, में रहते हैं।\nB. मनाली (हिमाचल प्रदेश) में घर बाँसों के खंभों पर बनाए जाते हैं।\nC. लेह में पत्थर के दो मंजिलें घर बनाए जाते हैं। नीचे की मंजिल पर जरूरत का सामान और जानवरों को रखते हैं।\nइनमें सही कथन है/हैं",
+    en: "Consider the following description of houses :\nA. In Rajasthan the villagers live in mud houses with roofs of thorny bushes.\nB. In Manali (Himachal Pradesh) houses are made on bamboo pillars.\nC. In Leh two floor houses are made of stones. The ground floor is for animals and for storing necessary things.\nThe correct statement(s) is/are",
+    optsHi: ["A और B", "B और C", "A और C", "केवल C"],
+    optsEn: ["A and B", "B and C", "A and C", "Only C"],
+    exp: "बाँस के खंभों पर घर असम में बनते हैं, मनाली में नहीं। अतः केवल A और C कथन सही हैं।"
+  },
+  {
+    id: 90, sec: 2, ans: 2,
+    hi: "हाथियों के विषय में नीचे दिए गए कथनों पर विचार कीजिए :\nA. हाथी बहुत कम आराम करते हैं, यह एक दिन में केवल 2 से 4 घंटे ही सोते हैं।\nB. एक बड़ा हाथी एक दिन में 200 kg से अधिक पत्तियाँ और झाड़ियाँ खा लेता है।\nC. इन्हें पानी और कीचड़ में खेलना बहुत भाता है, इससे इनके शरीर को ठंडक मिलती है।\nD. किसी हाथियों के झुण्ड में सबसे बुजुर्ग हथिनी ही सभी फैसले लेती है।\nइनमें सही कथन हैं -",
+    en: "Consider the following statements about elephants :\nA. Elephants do not rest very much, they sleep 2 to 4 hours only in a day.\nB. An adult elephant can eat more than 200 kg of leaves and twigs in a day.\nC. They love to play with mud and water, the mud keeps their skin cool.\nD. In elephant herd the oldest female elephant decides everything.\nThe correct statements are",
+    optsHi: ["A, B और C", "B, C और D", "C, D और A", "A, B और D"],
+    optsEn: ["A, B and C", "B, C and D", "C, D and A", "A, B and D"],
+    exp: "एक बड़ा हाथी एक दिन में लगभग 100 kg (न कि 200 kg) पत्तियाँ खा लेता है। अतः कथन A, C और D सही हैं।"
+  },
+
+  // ==================== PART IV: LANGUAGE-I HINDI (Q. 91 - 120) ====================
+  {
+    id: 91, sec: 3, ans: 1, passage: "hi_p1",
+    hi: "अनुच्छेद के आधार पर हमें किस पर सर्वाधिक ध्यान देने की ज़रूरत है ?",
+    optsHi: ["विज्ञान पर", "कला प्रवृत्ति पर", "बाल्यावस्था पर", "किशोरावस्था पर"],
+    exp: "गद्यांश में शिक्षा से निकल चुकी भावना-प्रधान 'कला प्रवृत्ति' पर सर्वाधिक ध्यान देने की आवश्यकता बताई गई है।"
+  },
+  {
+    id: 92, sec: 3, ans: 0, passage: "hi_p1",
+    hi: "अनुच्छेद के अनुसार गणित, भूगोल, इतिहास आदि विषय",
+    optsHi: ["तर्क प्रधान हैं।", "भाव प्रधान हैं।", "कला प्रधान हैं।", "बोध प्रधान हैं।"],
+    exp: "गद्यांश के अनुसार गणित, भूगोल, इतिहास आदि विषयों की बुनियाद तार्किक है अर्थात् ये तर्क प्रधान हैं।"
+  },
+  {
+    id: 93, sec: 3, ans: 1, passage: "hi_p1",
+    hi: "ज्ञान-विज्ञान को बहुत अधिक महत्त्व देने के कारण",
+    optsHi: ["समाज उन्नति कर रहा है।", "समाज में विभाजन हो रहा है।", "व्यक्ति सृजन की राह पर है।", "व्यक्ति विध्वंस की राह पर नहीं है।"],
+    exp: "गद्यांश में स्पष्ट है कि 'समाज में फूट पड़ी है' अर्थात् समाज में विभाजन हो रहा है।"
+  },
+  {
+    id: 94, sec: 3, ans: 0, passage: "hi_p1",
+    hi: "किशोरावस्था तार्किकता की प्रधानता और भाव के अभाव में ________ का रास्ता अपना रही है।",
+    optsHi: ["पतन", "ज्ञान", "प्रगति", "कर्म"],
+    exp: "भाव के अभाव में किशोरावस्था गलत रास्ते या पतन की ओर जा रही है।"
+  },
+  {
+    id: 95, sec: 3, ans: 3, passage: "hi_p1",
+    hi: "इनमें से कौन सा शब्द समूह से भिन्न है ?",
+    optsHi: ["तार्किक", "स्वाभाविक", "साहित्यिक", "अभिव्यक्ति"],
+    exp: "तार्किक, स्वाभाविक और साहित्यिक तीनों में 'इक' प्रत्यय लगा है और ये विशेषण हैं, जबकि 'अभिव्यक्ति' संज्ञा शब्द है।"
+  },
+  {
+    id: 96, sec: 3, ans: 1, passage: "hi_p1",
+    hi: "'आज की तालीम भी इसी दौड़ में साथ दे रही है।' वाक्य में निपात है",
+    optsHi: ["आज", "भी", "इस", "में"],
+    exp: "वाक्य में 'भी' शब्द बल देने के लिए प्रयुक्त हुआ है, जो एक निपात है।"
+  },
+  {
+    id: 97, sec: 3, ans: 1, passage: "hi_p1",
+    hi: "'विकसित' शब्द में प्रत्यय है",
+    optsHi: ["सित", "इत", "त", "सत"],
+    exp: "विकास + इत = विकसित। अतः इसमें 'इत' प्रत्यय है।"
+  },
+  {
+    id: 98, sec: 3, ans: 1, passage: "hi_p1",
+    hi: "अनुच्छेद के आधार पर कहा जा सकता है कि आधुनिक शिक्षा का नतीजा",
+    optsHi: ["सुखद है।", "दुःखद है।", "औसत है।", "पता नहीं।"],
+    exp: "गद्यांश में आधुनिक शिक्षा के परिणाम को भयानक और दुःखद बताया गया है।"
+  },
+  {
+    id: 99, sec: 3, ans: 2, passage: "hi_p1",
+    hi: "आधुनिक शिक्षा में किस विषय को सबसे अधिक महत्त्व दिया जाता है ?",
+    optsHi: ["कला को", "भाषा को", "विज्ञान को", "इतिहास को"],
+    exp: "प्रथम अनुच्छेद के अनुसार आधुनिक शिक्षा में 'विकसित विज्ञान' को सबसे महत्त्वपूर्ण स्थान दिया गया है।"
+  },
+  {
+    id: 100, sec: 3, ans: 1, passage: "hi_p2",
+    hi: "'हिमकिरीट' का आशय है",
+    optsHi: ["ठंडा मुकुट", "बर्फ़ का मुकुट", "चाँदी का मुकुट", "स्वर्णिम मुकुट"],
+    exp: "हिम (बर्फ़) + किरीट (मुकुट) = बर्फ़ का मुकुट।"
+  },
+  {
+    id: 101, sec: 3, ans: 2, passage: "hi_p2",
+    hi: "'नगपति' का विग्रह और समास होगा",
+    optsHi: ["रत्नों (नग) का पति – तत्पुरुष", "नगों (पर्वतों) का पति है जो – कर्मधारय", "नगों (पर्वतों) का पति – तत्पुरुष", "नगों का पति है जो, ऐसा – बहुव्रीहि"],
+    exp: "नगपति का विग्रह है 'नगों (पर्वतों) का पति' — संबंध तत्पुरुष समास।"
+  },
+  {
+    id: 102, sec: 3, ans: 2, passage: "hi_p2",
+    hi: "किस पंक्ति में कहा गया है कि हिमालय शक्ति की ज्वालाओं का ढेर है ?",
+    optsHi: ["युग-युग अजेय, निर्बंध, मुक्त", "मेरे भारत के दिव्य भाल", "पौरुष के पुंजीभूत ज्वाल", "साकार, दिव्य गौरव विराट"],
+    exp: "'पौरुष के पुंजीभूत ज्वाल' पंक्ति का अर्थ है पराक्रम/शक्ति की एकत्रित ज्वालाओं का ढेर।"
+  },
+  {
+    id: 103, sec: 3, ans: 0, passage: "hi_p2",
+    hi: "'जिसे जीता न जा सके' उसके लिए कविता में कौन सा शब्द प्रयुक्त हुआ है ?",
+    optsHi: ["अजेय", "अखंड", "अमर", "दिव्य"],
+    exp: "जिसे जीता न जा सके उसे 'अजेय' कहते हैं।"
+  },
+  {
+    id: 104, sec: 3, ans: 2, passage: "hi_p2",
+    hi: "'निस्सीम' शब्द में कौन सी संधि है ?",
+    optsHi: ["स्वर", "व्यंजन", "विसर्ग", "दीर्घ"],
+    exp: "निः + सीम = निस्सीम। यह विसर्ग संधि का उदाहरण है।"
+  },
+  {
+    id: 105, sec: 3, ans: 2, passage: "hi_p2",
+    hi: "हिमालय को 'यतिवर' ! कहकर संबोधित किया गया है, क्योंकि वह",
+    optsHi: ["भारत का प्रहरी है।", "पर्वतों का स्वामी है।", "समाधि में लीन है।", "समस्या का हल ढूँढ़ रहा है।"],
+    exp: "'कैसी अखंड यह चिर समाधि ? यतिवर ! कैसा यह अमर ध्यान ?' — समाधि में लीन होने के कारण हिमालय को 'यतिवर' कहा गया है।"
+  },
+  {
+    id: 106, sec: 3, ans: 1,
+    hi: "प्राथमिक स्तर पर बच्चों की भाषा का आकलन करने का उद्देश्य है",
+    optsHi: ["उसकी पठन क्षमता का आकलन।", "उसके भाषा-प्रयोग की क्षमता का आकलन।", "उसकी लेखन क्षमता का आकलन।", "उसकी बोलने की कुशलता का आकलन।"],
+    exp: "प्राथमिक स्तर पर भाषा आकलन का मुख्य उद्देश्य विभिन्न संदर्भों में बच्चे की भाषा-प्रयोग की क्षमता का आकलन करना है।"
+  },
+  {
+    id: 107, sec: 3, ans: 3,
+    hi: "इनमें से कौन सा भाषा-आकलन में सबसे कम प्रभावी तरीका है ?",
+    optsHi: ["कहानी कहना", "कहानी लिखना", "घटना-वर्णन", "श्रुतलेख"],
+    exp: "श्रुतलेख (Dictation) में मौलिक विचार और भाषा प्रयोग की गुंजाइश कम होती है, अतः यह सबसे कम प्रभावी है।"
+  },
+  {
+    id: 108, sec: 3, ans: 0,
+    hi: "आकलन की प्रक्रिया में केवल बच्चे की क्षमताओं का आकलन नहीं होता बल्कि शिक्षक की शिक्षण-प्रक्रिया का भी आकलन होता है। यह विचार",
+    optsHi: ["पूर्णतः सही है।", "अंशतः सही है।", "पूर्णतः गलत है।", "निराधार है।"],
+    exp: "आकलन से शिक्षक को अपनी शिक्षण पद्धति की प्रभावशीलता का भी प्रतिपुष्टि (Feedback) मिलती है, अतः यह विचार पूर्णतः सही है।"
+  },
+  {
+    id: 109, sec: 3, ans: 1,
+    hi: "रीमा ने तीसरी कक्षा में पढ़ने वाली ऋतिका की भाषा-क्षमता, भाषा-निष्पादन संबंधी क्रमिक प्रगति का ब्यौरा उसके अभिभावकों को दिया। रीमा ने ________ के आधार पर यह जानकारी दी।",
+    optsHi: ["अवलोकन", "पोर्टफोलियो", "जाँच सूची", "लिखित परीक्षा"],
+    exp: "विद्यार्थी की क्रमिक प्रगति का व्यवस्थित रिकॉर्ड 'पोर्टफोलियो' कहलाता है।"
+  },
+  {
+    id: 110, sec: 3, ans: 3,
+    hi: "पहली कक्षा में ________ भी लिखना के अंतर्गत आता है।",
+    optsHi: ["वाक्य लिखना", "शब्द लिखना", "अक्षर बनाना", "चित्र बनाना"],
+    exp: "प्रारंभिक कक्षाओं में बच्चों द्वारा आड़ी-तिरछी रेखाएँ खींचना या चित्र बनाना भी लेखन कौशल के अंतर्गत आता है।"
+  },
+  {
+    id: 111, sec: 3, ans: 2,
+    hi: "प्राथमिक स्तर पर पढ़ना सीखने में सबसे कम महत्त्वपूर्ण है",
+    optsHi: ["अनुमान लगाना", "संदर्भानुसार अर्थ", "अक्षरों की पहचान", "पढ़ने का उद्देश्य"],
+    exp: "पढ़ने का मुख्य उद्देश्य अर्थ ग्रहण करना है; केवल यांत्रिक रूप से अक्षरों की पहचान सबसे कम महत्त्वपूर्ण है।"
+  },
+  {
+    id: 112, sec: 3, ans: 1,
+    hi: "'भाषा अर्जन क्षमता' किसके साथ संबंधित है ?",
+    optsHi: ["पियाजे", "चॉमस्की", "स्किनर", "ब्रूनर"],
+    exp: "नोम चॉमस्की के अनुसार बच्चों में जन्मजात भाषा अर्जन क्षमता (LAD) होती है।"
+  },
+  {
+    id: 113, sec: 3, ans: 1,
+    hi: "प्राथमिक स्तर पर भाषा सीखने में भाषा संबंधी कौन सा संसाधन सर्वाधिक महत्त्वपूर्ण है ?",
+    optsHi: ["कम्प्यूटर", "बाल साहित्य", "समाचार-पत्र", "टेलीविज़न"],
+    exp: "बाल साहित्य बच्चों की कल्पनाशीलता और भाषा समृद्धि के लिए सर्वाधिक महत्त्वपूर्ण संसाधन है।"
+  },
+  {
+    id: 114, sec: 3, ans: 0,
+    hi: "बच्चे अपनी मातृभाषा का प्रयोग करते हुए हिंदी भाषा की कक्षा में अपनी बात कहते हैं। यह बात ________ है।",
+    optsHi: ["स्वाभाविक", "निंदनीय", "विचारणीय", "अनुचित"],
+    exp: "बहुभाषी कक्षा में बच्चों द्वारा अपनी मातृभाषा का प्रयोग करना नितांत स्वाभाविक है।"
+  },
+  {
+    id: 115, sec: 3, ans: 0,
+    hi: "बहु-भाषिकता हमारी पहचान भी है और हमारी ________ व ________ का अभिन्न अंग भी।",
+    optsHi: ["सभ्यता, संस्कृति", "सभ्यता, साहित्य", "संस्कृति, साहित्य", "संस्कृति, चुनौतियों"],
+    exp: "बहु-भाषिकता हमारी पहचान तथा हमारी सभ्यता व संस्कृति का अभिन्न अंग है।"
+  },
+  {
+    id: 116, sec: 3, ans: 0,
+    hi: "प्राथमिक स्तर की पाठ्य-पुस्तक में कार्टून, भाषण, विज्ञापन आदि बच्चों के भाषा-क्षमता विकास में ________ हैं।",
+    optsHi: ["सहायक", "बाधक", "निरर्थक", "अनुपयोगी"],
+    exp: "विविध विधाएँ (कार्टून, विज्ञापन, भाषण) बच्चों को व्यावहारिक भाषा से जोड़ने में सहायक होती हैं।"
+  },
+  {
+    id: 117, sec: 3, ans: 3,
+    hi: "पाँचवीं कक्षा की सुहानी 'पाँचौं, किन्हें, आँखें, दोनों' आदि शब्द लिखती है। आप सुहानी के लेखन क्षमता के बारे में क्या कहेंगे ?",
+    optsHi: [
+      "वह अनुनासिक चिह्न का प्रयोग बिलकुल नहीं जानती।",
+      "वह अनुनासिक चिह्न के प्रयोग के प्रति सजग है।",
+      "वह अनुनासिक चिह्न के प्रयोग के प्रति लापरवाह है।",
+      "वह अनुनासिक चिह्न के नियम का अति सामान्यीकरण करती है।"
+    ],
+    exp: "सुहानी सभी शब्दों में अनुनासिक (चन्द्रबिंदु) लगाकर नियम का अति-सामान्यीकरण (Over-generalization) कर रही है।"
+  },
+  {
+    id: 118, sec: 3, ans: 1,
+    hi: "विद्यालय में भाषा शिक्षण के लिए कोई कार्यक्रम शुरू करते समय सबसे महत्त्वपूर्ण है",
+    optsHi: [
+      "बच्चे की लिखित क्षमता को पहचानना।",
+      "बच्चे की सहज भाषायी क्षमता को पहचानना।",
+      "बच्चे की सहज मौखिक अभिव्यक्ति को पहचानना।",
+      "बच्चे की पठन क्षमता को पहचानना।"
+    ],
+    exp: "विद्यालय आने से पूर्व बच्चे की सहज भाषायी क्षमता को पहचानकर उसी को आधार बनाना सबसे महत्त्वपूर्ण है।"
+  },
+  {
+    id: 119, sec: 3, ans: 3,
+    hi: "कई बार बच्चे जब स्कूल आते हैं तो दो या तीन भाषाओं को ________ और बोलने की क्षमता से लैस होते हैं।",
+    optsHi: ["पढ़ने", "लिखने", "रटने", "समझने"],
+    exp: "बच्चे विद्यालय आने से पूर्व ही परिवेश की दो-तीन भाषाओं को समझने और बोलने की क्षमता रखते हैं।"
+  },
+  {
+    id: 120, sec: 3, ans: 2,
+    hi: "किसी विषय को सीखने का मतलब है उसकी ________ को सीखना, उसकी ________ को सीखना।",
+    optsHi: ["अवधारणाओं, विषय-वस्तु", "विषय-वस्तु, उपयोगी", "अवधारणाओं, शब्दावली", "शब्दावली, विषय"],
+    exp: "किसी भी विषय को सीखने का अर्थ उसकी अवधारणाओं (Concepts) तथा उसकी विशिष्ट शब्दावली (Vocabulary) को सीखना है।"
+  },
+
+  // ==================== PART V: LANGUAGE-II SANSKRIT (Q. 121 - 150) ====================
+  {
+    id: 121, sec: 4, ans: 1, passage: "sa_p1",
+    hi: "'आवाहनं कृत्वा' इत्यर्थे कः शब्दः अनुच्छेदेऽस्मिन् प्रयुक्तः ?",
+    optsHi: ["आदिशत्", "आहूय", "आज्ञापयत्", "अधावत्"],
+    exp: "'आहूय' (आ + ह्वे + ल्यप्) पदस्य अर्थः अस्ति 'आवाहनं कृत्वा' (बुलाकर)।"
+  },
+  {
+    id: 122, sec: 4, ans: 2, passage: "sa_p1",
+    hi: "अधोलिखितेषु पदेषु तुमुन् प्रत्ययान्तपदं चिनुत :",
+    optsHi: ["भुक्त्वा", "पीत्वा", "भङ्क्तुम्", "लिखित्वा"],
+    exp: "भञ्ज् + तुमुन् = भङ्क्तुम् (तोड़ने के लिए) तुमुन् प्रत्ययान्त पद है, शेष तीनों क्त्वा प्रत्ययान्त हैं।"
+  },
+  {
+    id: 123, sec: 4, ans: 2, passage: "sa_p1",
+    hi: "अधोलिखितेषु पदेषु क्त्वा प्रत्ययान्तपदं चिनुत :",
+    optsHi: ["द्रष्टुम्", "आदाय", "दत्वा", "अनुशासनम्"],
+    exp: "दा + क्त्वा = दत्त्वा/दत्वा क्त्वा प्रत्ययान्त पद है (द्रष्टुम् में तुमुन् तथा आदाय में ल्यप् प्रत्यय है)।"
+  },
+  {
+    id: 124, sec: 4, ans: 3, passage: "sa_p1",
+    hi: "पुत्रेभ्यः इति पदे अनुच्छेदानुसारेण का विभक्तिः ?",
+    optsHi: ["प्रथमा", "द्वितीया", "तृतीया", "चतुर्थी"],
+    exp: "'एकैकं दण्डं पुत्रेभ्यः दत्तवान्' — दान के योग में संप्रदान कारक होने से 'पुत्रेभ्यः' में चतुर्थी विभक्ति बहुवचन है।"
+  },
+  {
+    id: 125, sec: 4, ans: 0, passage: "sa_p1",
+    hi: "सुबद्धं दण्डचतुष्टयं कथं कृत्वा एकैकं दण्डं पिता पुत्रेभ्यः अयच्छत् ?",
+    optsHi: ["निर्बन्ध्य", "त्वगपवार्य", "जलेन अभिसिञ्च्य", "नीराजनं कृत्वा"],
+    exp: "गद्यांशानुसारम्: 'तदा वृद्धः पिता सुबद्धं दण्डचतुष्टयं निर्बध्य (खोलकर) एकैकं दण्डं पुत्रेभ्यः दत्तवान्।'"
+  },
+  {
+    id: 126, sec: 4, ans: 1, passage: "sa_p1",
+    hi: "यूयम् इति पदम् कस्मिन् पुरुषे अस्ति ?",
+    optsHi: ["प्रथम पुरुषे", "मध्यम पुरुषे", "उत्तमपुरुषे", "वृद्धपुरुषे"],
+    exp: "युष्मद् सर्वनाम प्रथमा विभक्ति बहुवचन 'यूयम्' मध्यम पुरुष में प्रयुक्त होता है।"
+  },
+  {
+    id: 127, sec: 4, ans: 0, passage: "sa_p1",
+    hi: "'गृहीत्वा' इति पदस्य विपरीतार्थकपदम् अनुच्छेदेऽस्मिन् प्रयुक्तः। तच्चित्वा लिखत",
+    optsHi: ["त्यक्त्वा", "दृष्ट्वा", "संहृत्य", "आदाय"],
+    exp: "'गृहीत्वा' (ग्रहण करके) का विपरीतार्थक शब्द 'त्यक्त्वा' (त्यागकर) अनुच्छेद में प्रयुक्त हुआ है।"
+  },
+  {
+    id: 128, sec: 4, ans: 1, passage: "sa_p1",
+    hi: "स्वपुत्रान् भूयोभूयः कः प्रेरयति ?",
+    optsHi: ["माता", "वृद्धः पिता", "भ्राता", "मित्रम्"],
+    exp: "प्रथम वाक्य में स्पष्ट है: 'वृद्धः पिता स्वपुत्रान् कृषिकर्मणः सञ्चालनाय भूयोभूयः प्रेरयति।'"
+  },
+  {
+    id: 129, sec: 4, ans: 1, passage: "sa_p2",
+    hi: "'प्रवेशमकुर्वन्' इति पदस्य कृते किं पदम् अनुच्छेदेऽस्मिन् प्रयुक्तः ?",
+    optsHi: ["आदिशन्", "प्राविशन्", "अशिक्षयन्", "अपश्यन्"],
+    exp: "'प्रवेशमकुर्वन्' के लिए अनुच्छेद में 'प्राविशन्' (प्र + विश् लङ् लकार) पद प्रयुक्त है।"
+  },
+  {
+    id: 130, sec: 4, ans: 2, passage: "sa_p2",
+    hi: "'सुप्तः' इति पदे कः प्रत्ययः प्रयुक्तः ?",
+    optsHi: ["क्त्वा", "तुमुन्", "क्त", "घञ्"],
+    exp: "स्वप् + क्त = सुप्तः। इसमें भूतकालिक 'क्त' प्रत्यय है।"
+  },
+  {
+    id: 131, sec: 4, ans: 2, passage: "sa_p2",
+    hi: "'समीपे' इति पदस्य समानार्थकशब्दः अनुच्छेदेऽस्मिन् प्रयुक्तः। तच्चित्वा लिखत",
+    optsHi: ["दूरे", "अतिदूरे", "पार्श्वे", "अन्यस्मिन् ग्रामे"],
+    exp: "'समीपे' (पास में) का समानार्थक शब्द 'पार्श्वे' गद्यांश में प्रयुक्त हुआ है।"
+  },
+  {
+    id: 132, sec: 4, ans: 3, passage: "sa_p2",
+    hi: "चाणक्यः कुत्र शयनं करोति स्म ?",
+    optsHi: ["पर्यङ्के", "वृक्षे", "जले", "भूमौ"],
+    exp: "गद्यांशानुसार चाणक्य भूमि पर चटाई बिछाकर शयन करते थे ('तथापि त्वं किमर्थं भूमौ शयनं करोषि ?')।"
+  },
+  {
+    id: 133, sec: 4, ans: 3, passage: "sa_p2",
+    hi: "'दरिद्रेभ्यः' इत्यस्मिन् पदे का विभक्तिः अनुच्छेदमाधृत्य लिखत",
+    optsHi: ["प्रथमा", "द्वितीया", "सप्तमी", "चतुर्थी"],
+    exp: "'दरिद्रेभ्यः दातुं' में दान के योग में चतुर्थी विभक्ति बहुवचन प्रयुक्त है।"
+  },
+  {
+    id: 134, sec: 4, ans: 2, passage: "sa_p2",
+    hi: "'सायंकाले' इति पदस्य विलोमशब्दः अनुच्छेदेऽस्मिन् प्रयुक्तः तच्चित्वा लिखत",
+    optsHi: ["मध्याह्नकाले", "अपराह्णकाले", "प्रभाते", "रात्रिकाले"],
+    exp: "'सायंकाले' का विलोम शब्द 'प्रभाते' (सुबह) अनुच्छेद में आया है।"
+  },
+  {
+    id: 135, sec: 4, ans: 1, passage: "sa_p2",
+    hi: "चाणक्याय कम्बलाः केन दत्ताः ?",
+    optsHi: ["मनोहरेण", "नृपेण", "भृत्येन", "चौरेण"],
+    exp: "राजा द्वारा ('नृपेण') दरिद्रों को देने हेतु चाणक्य को कंबल दिए गए थे।"
+  },
+  {
+    id: 136, sec: 4, ans: 3,
+    hi: "संविधानस्य 343(2) अनुच्छेदानुसारम्",
+    optsHi: ["हिन्दी राजकीयभाषा अस्ति।", "हिन्दी सहायकराजकीयभाषा अस्ति।", "आङ्गलभाषा राजकीयभाषा अस्ति", "आङ्गलभाषा सहायकराजकीयभाषा अस्ति।"],
+    exp: "भारतीय संविधान के अनुच्छेद 343(2) के अनुसार आंग्लभाषा (अंग्रेजी) सहायक राजकीय भाषा (Associate Official Language) है।"
+  },
+  {
+    id: 137, sec: 4, ans: 2,
+    hi: "अधस्तनेषु अभिजातभाषायाः (Classical language) किं निकषं नास्ति ?",
+    optsHi: [
+      "भाषायाः 1500-2000 वर्षपुरातनः इतिहासः लिखित – साहित्यम् अस्ति।",
+      "भाषायाः कानिचन प्राचीनसाहित्यानि महाकाव्यानि सन्ति।",
+      "भाषा अनुसूचितभाषावर्गे (Scheduled language) न स्यात्।",
+      "भाषायाः मौलिकसाहित्यपरम्परा स्यात् इतरभाषावर्गेभ्यः उद्धृतसाहित्यं न स्वीकुर्यात्।"
+    ],
+    exp: "शास्त्रीय/अभिजात भाषा (Classical Language) होने के लिए अनुसूचित भाषा वर्ग में न होना कोई मानदंड नहीं है।"
+  },
+  {
+    id: 138, sec: 4, ans: 1,
+    hi: "विद्यार्थिनां श्रवणकौशलस्य आकलनं कर्तुं शक्यते",
+    optsHi: [
+      "प्रतिदिनं पुनःपुनः अभ्यासद्वारा।",
+      "कथायाः वर्णनं कृत्वा तदुपरि बोधपरकप्रश्नैः।",
+      "अधिकं मौनवाचनार्थम् अवसरप्रदानेन।",
+      "छात्रान् भ्रमणार्थं बहिः नीत्वा।"
+    ],
+    exp: "कथा का वर्णन (कहानी सुनाकर) करके उस पर बोधपरक प्रश्न पूछने से श्रवण कौशल का आकलन होता है।"
+  },
+  {
+    id: 139, sec: 4, ans: 2,
+    hi: "पठनस्य प्रारम्भिकस्थितौ शिक्षकः ध्यानं दद्यात् -",
+    optsHi: ["भाषायाः वर्णमालायाः कण्ठस्थीकरणे।", "पठनस्यप्रवाहे।", "अक्षर-ध्वनि-समन्वये", "पठनस्यशुद्धतायाम्"],
+    exp: "पठन की प्रारंभिक अवस्था में शिक्षक को अक्षर और ध्वनि के समन्वय (Letter-sound correspondence) पर ध्यान देना चाहिए।"
+  },
+  {
+    id: 140, sec: 4, ans: 0,
+    hi: "श्रवणं पठनं चैव",
+    optsHi: ["ग्रहणात्मककौशले", "अभिव्यक्त्यात्मककौशले", "रुच्युत्पादककौशले", "चिन्तनात्मककौशले"],
+    exp: "श्रवण (सुनना) और पठन (पढ़ना) दोनों ग्रहणात्मक कौशल (Receptive skills) हैं।"
+  },
+  {
+    id: 141, sec: 4, ans: 1,
+    hi: "युवलेखकानाम् आवश्यकतानुसारं शिक्षकाः प्रतिक्रियां कुर्यात्",
+    optsHi: [
+      "तैः कृतानां व्याकरणगतत्रुटीनां विस्तृतप्रतिपुष्टिं दत्त्वा।",
+      "तैः सम्यक् कार्यं कृतम् इति प्रशंसां कृत्वा तेषां कृतिभ्यः उद्धरणं कृत्वा विशिष्टटिप्पणीं च दत्त्वा।",
+      "त्रुटीनाम् उपेक्षां कर्तुं निर्दिश्य।",
+      "कक्षायां तेषाम् उत्तमलेखनार्थं सम्माननं कृत्वा।"
+    ],
+    exp: "युवा लेखकों की रचनाओं से उद्धरण देते हुए प्रशंसा और विशिष्ट रचनात्मक टिप्पणी करना सर्वोत्तम प्रतिपुष्टि है।"
+  },
+  {
+    id: 142, sec: 4, ans: 1,
+    hi: "अधस्तनेषु किं भाषाधिग्रहणाधिगमयोः मूलभूतं पार्थक्यं वर्तते ?",
+    optsHi: ["प्रवाहः शुद्धता च (Fluency and Accuracy)", "भाषायाः साम्मुख्यम् (Exposure to language)", "शुद्धता वेगः च (Accuracy and pace)", "वेगः उच्चारणम् च (Pace and Pronunciation)"],
+    exp: "भाषा अर्जन (Acquisition) और अधिगम (Learning) में मूलभूत अंतर स्वाभाविक भाषा परिवेश या साम्मुख्य (Exposure to language) का है।"
+  },
+  {
+    id: 143, sec: 4, ans: 3,
+    hi: "मातृभाषायाः संसाधनरूपेण प्रयोगदृष्ट्या अधोलिखितेषु का उक्तिः न समीचीना ?",
+    optsHi: [
+      "एषा बालानाम् अधिगमे चिन्तने सम्प्रेषणे च साहायं करोति।",
+      "तेषाम् अर्थबोधप्रक्रियायाम् मातृभाषा गुणात्मकभूमिकां निर्वहति।",
+      "शिक्षणविधीनां विस्तारार्थं मातृभाषा साहायं करोति।",
+      "द्वितीयभाषायाः उपेक्षां कर्तुं मातृभाषा साहायं करोति।"
+    ],
+    exp: "मातृभाषा द्वितीय भाषा की उपेक्षा करने के लिए नहीं बल्कि उसे सीखने में सेतु (संसाधन) के रूप में सहायक होती है।"
+  },
+  {
+    id: 144, sec: 4, ans: 1,
+    hi: "प्राथमिकस्तरे बालस्य भाषाविकासार्थं सर्वतो महत्त्वपूर्णम् अस्ति",
+    optsHi: ["व्याकरणस्य ज्ञानम्", "भाषासमृद्धं वातावरणम्", "भाषायाः पाठ्यपुस्तकम्", "बालस्य आकलनम्"],
+    exp: "प्राथमिक स्तर पर बच्चे के भाषा विकास के लिए भाषा-समृद्ध वातावरण (Language-rich environment) सर्वाधिक महत्त्वपूर्ण है।"
+  },
+  {
+    id: 145, sec: 4, ans: 2,
+    hi: "पत्राधानम् (Portfolio) एकम् उदाहरणम् अस्ति",
+    optsHi: ["स्वतः आकलनस्य", "शिक्षकाकलनस्य", "उभयं स्वतः आकलनस्य शिक्षकाकलनस्य च", "राज्यबोर्ड द्वारा आकलनस्य"],
+    exp: "पत्राधानम् (Portfolio) स्व-आकलन और शिक्षक-आकलन दोनों का एक उत्कृष्ट उदाहरण है।"
+  },
+  {
+    id: 146, sec: 4, ans: 2,
+    hi: "वर्गप्रहेलिका (Crossword) क्रीडा वर्धयति",
+    optsHi: ["श्रवणकौशलम्।", "लेखनकौशलम्।", "शब्दज्ञानम्", "साहित्यिकम् अर्थम्।"],
+    exp: "वर्गपहेली (Crossword) खेल विद्यार्थियों के शब्द-भंडार या शब्दज्ञान (Vocabulary) को बढ़ाता है।"
+  },
+  {
+    id: 147, sec: 4, ans: 2,
+    hi: "सम्भाषणकौशलस्य गतिविधेः आकलनसमये अधोलिखितेषु किं न आवश्यकम् ?",
+    optsHi: ["ध्वनीनां / शब्दानाम् उच्चारणम्", "सन्दर्भ आगतानां शब्दानाम् उचितरूपाणां प्रयोगः", "शब्दकोषस्य उपयोगः", "भाषणे स्पष्टता"],
+    exp: "संभाषण कौशल के आकलन के समय शब्दकोश (Dictionary) का उपयोग आवश्यक नहीं है।"
+  },
+  {
+    id: 148, sec: 4, ans: 1,
+    hi: "भाषायाः अक्षर-ध्वनिसम्बन्धस्थापन द्वारा पठनस्य अध्यापनम् अस्ति",
+    optsHi: ["प्रत्यक्षविधिः (Direct Method)", "शाब्दिकविधिः (Phonic Method)", "समग्रभाषाविधिः (Whole-language Method)", "आंशिकभाषाविधिः (Part-language Method)"],
+    exp: "अक्षर और ध्वनि के संबंध स्थापना द्वारा पठन सिखाने की विधि ध्वन्यात्मक/शाब्दिक विधि (Phonic Method) कहलाती है।"
+  },
+  {
+    id: 149, sec: 4, ans: 0,
+    hi: "पाठ्यपुस्तकाद् बहिर्गमनम् (Going beyond Textbook) इत्युक्ते",
+    optsHi: [
+      "पाठ्यपुस्तकम् अतिरिच्य पूरकपाठनसामग्रीणां प्रबन्धनम्",
+      "पाठ्यपुस्तकस्य उपेक्षां कृत्वा ततः बहिर्गमनम्।",
+      "पाठ्यपुस्तककेन्द्रितज्ञानम् स्यात्।",
+      "पाठ्यपुस्तकात् बहिर्गमनं कृत्वा छात्राणां भारम् अधिकं न वर्धयेत्।"
+    ],
+    exp: "पाठ्यपुस्तक से बाहर जाने का आशय पाठ्यपुस्तक के अतिरिक्त पूरक पठन सामग्रियों और वास्तविक जीवन के अनुभवों को जोड़ना है।"
+  },
+  {
+    id: 150, sec: 4, ans: 2,
+    hi: "शिक्षकः तृतीयकक्षायाः विद्यार्थिनः एकम् आवरकं (envelope) निर्मातुं निर्देशं ददाति। विद्यार्थी निर्देशस्य पालनं करोति । भाषाकक्षायाम् एवंविधः गतिविधिः साहायं करिष्यति",
+    optsHi: ["लेखनकौशलविकासे", "सम्भाषणकौशलविकासे", "श्रवणकौशलविकासे", "तेषां सर्जनात्मकतायाः विकासे"],
+    exp: "शिक्षक के मौखिक निर्देशों को सुनकर समझना और तदनुसार कार्य करना विद्यार्थियों के श्रवण कौशल (Listening skill) के विकास में सहायक है।"
+  }
+];
+
+// State
+const state = Q_DATA.map(q => ({ ...q, userAns: null, status: 'not-visited' }));
+let currentIdx = 0;
+let langMode = 'hi'; // 'hi' | 'en' | 'bi'
+let totalSeconds = 150 * 60;
+let timerInterval = null;
+let passageOpen = true;
+
+function startExam() {
+  const name = document.getElementById('candNameInput').value.trim() || "परीक्षार्थी";
+  document.getElementById('candLabel').textContent = `अभ्यर्थी: ${name} | भाषा-I: हिन्दी, भाषा-II: संस्कृत`;
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('cbtScreen').style.display = 'block';
+  startTimer();
+  renderQuestion();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (totalSeconds <= 0) {
+      clearInterval(timerInterval);
+      finalizeSubmit();
+      return;
+    }
+    totalSeconds--;
+    const m = String(Math.floor(totalSeconds / 60)).padStart(3, '0');
+    const s = String(totalSeconds % 60).padStart(2, '0');
+    document.getElementById('timerText').textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+function changeLangMode(mode) {
+  langMode = mode;
+  renderQuestion();
+}
+
+function goSection(secIdx) {
+  currentIdx = sectionsMeta[secIdx].start;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = state[currentIdx];
+  if (q.status === 'not-visited') q.status = 'not-answered';
+
+  // Header Badge
+  document.getElementById('qBadge').textContent = `प्रश्न ${q.id} / 150 | ${sectionsMeta[q.sec].name}`;
+
+  // Build HTML
+  let html = '';
+
+  // Passage if applicable (Parts IV & V)
+  if (q.passage && passages[q.passage]) {
+    const pTitle = q.sec === 3 ? "📖 गद्यांश / काव्यांश (पढ़ने के लिए क्लिक करें)" : "📖 संस्कृत गद्यांशः (पठितुम् अत्र क्लिक् करोतु)";
+    html += `<div class="passage-wrap">
+      <button class="passage-toggle" onclick="togglePassage()">
+        <span>${pTitle}</span>
+        <span>${passageOpen ? '▲ छिपाएँ' : '▼ दिखाएँ'}</span>
+      </button>
+      <div class="passage-content" style="display:${passageOpen ? 'block' : 'none'};">${escapeHtml(passages[q.passage])}</div>
+    </div>`;
+  }
+
+  // Question Text (Parts 0,1,2 respect langMode; Part 3 is Hindi; Part 4 is Sanskrit)
+  let qDisplay = `Q${q.id}. ${escapeHtml(q.hi)}`;
+  if (q.sec <= 2 && q.en) {
+    if (langMode === 'en') {
+      qDisplay = `Q${q.id}. ${escapeHtml(q.en)}`;
+    } else if (langMode === 'bi') {
+      qDisplay = `Q${q.id}. ${escapeHtml(q.hi)}<span class="en-sub">${escapeHtml(q.en)}</span>`;
+    }
+  }
+  html += `<div class="q-text">${qDisplay}</div>`;
+
+  // Table if Q56, Q58, or Q87
+  if (q.table) html += q.table;
+
+  // Options
+  html += `<div class="opts-list">`;
+  q.optsHi.forEach((optH, idx) => {
+    let optText = escapeHtml(optH);
+    if (q.sec <= 2 && q.optsEn && q.optsEn[idx]) {
+      if (langMode === 'en') {
+        optText = escapeHtml(q.optsEn[idx]);
+      } else if (langMode === 'bi') {
+        optText = `${escapeHtml(optH)}<span class="opt-en-sub">${escapeHtml(q.optsEn[idx])}</span>`;
+      }
+    }
+    const selCls = (q.userAns === idx) ? 'selected' : '';
+    html += `<label class="opt-item ${selCls}" onclick="selectOption(${idx})">
+      <input type="radio" name="cbtOpt" ${q.userAns === idx ? 'checked' : ''}>
+      <span><strong>(${idx + 1})</strong> ${optText}</span>
+    </label>`;
+  });
+  const eSelected = q.userAns === -1 ? 'selected' : '';
+  html += `<label class="opt-item ${eSelected}" onclick="selectOption(-1)"><input type="radio" name="cbtOpt" ${q.userAns === -1 ? 'checked' : ''}><span><strong>(E)</strong> NOT ATTEMPTED</span></label>`;
+  html += `</div>`;
+
+  document.getElementById('questionContainer').innerHTML = html;
+  updatePaletteAndTabs();
+}
+
+function togglePassage() {
+  passageOpen = !passageOpen;
+  renderQuestion();
+}
+
+function selectOption(idx) {
+  state[currentIdx].userAns = idx;
+  renderQuestion();
+}
+
+function saveAndNext() {
+  const q = state[currentIdx];
+  q.status = (q.userAns !== null) ? 'answered' : 'not-answered';
+  if (currentIdx < 149) currentIdx++;
+  renderQuestion();
+}
+
+function markForReviewAndNext() {
+  const q = state[currentIdx];
+  q.status = (q.userAns !== null) ? 'ans-review' : 'review';
+  if (currentIdx < 149) currentIdx++;
+  renderQuestion();
+}
+
+function clearResponse() {
+  state[currentIdx].userAns = null;
+  state[currentIdx].status = 'not-answered';
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+  }
+}
+
+function updatePaletteAndTabs() {
+  const q = state[currentIdx];
+  const sec = sectionsMeta[q.sec];
+
+  // Section tabs & counts
+  sectionsMeta.forEach((s, idx) => {
+    const btn = document.getElementById(`secBtn-${idx}`);
+    btn.classList.toggle('active', idx === q.sec);
+    let answeredInSec = 0;
+    for (let i = s.start; i <= s.end; i++) {
+      if (state[i].userAns !== null) answeredInSec++;
+    }
+    document.getElementById(`cnt-${idx}`).textContent = `[${answeredInSec}/30]`;
+  });
+
+  // Global counts
+  let ans = 0, noAns = 0, rev = 0, notVis = 0;
+  state.forEach(item => {
+    if (item.status === 'answered' || item.status === 'ans-review') ans++;
+    else if (item.status === 'not-answered') noAns++;
+    else if (item.status === 'review') rev++;
+    else notVis++;
+  });
+  document.getElementById('stAns').textContent = ans;
+  document.getElementById('stNoAns').textContent = noAns;
+  document.getElementById('stRev').textContent = rev;
+  document.getElementById('stNotVis').textContent = notVis;
+  document.getElementById('totalAnsBadge').textContent = `हल: ${ans}/150`;
+  document.getElementById('palSecTitle').textContent = `प्रश्न पैलेट (${sec.start + 1}–${sec.end + 1})`;
+
+  // Render Palette Buttons for active section
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  for (let i = sec.start; i <= sec.end; i++) {
+    const item = state[i];
+    const btn = document.createElement('button');
+    btn.textContent = item.id;
+    btn.className = `p-num ${item.status} ${i === currentIdx ? 'active-q' : ''}`;
+    btn.onclick = () => { currentIdx = i; renderQuestion(); };
+    grid.appendChild(btn);
+  }
+}
+
+function confirmSubmitModal() {
+  let answered = state.filter(q => q.userAns !== null).length;
+  document.getElementById('modalSummaryText').textContent = `आपने कुल 150 में से ${answered} प्रश्नों के उत्तर दिए हैं (${150 - answered} अनुत्तरित)। क्या आप परीक्षा सबमिट करना चाहते हैं?`;
+  document.getElementById('submitModal').style.display = 'flex';
+}
+
+function closeSubmitModal() {
+  document.getElementById('submitModal').style.display = 'none';
+}
+
+function finalizeSubmit() {
+  closeSubmitModal();
+  clearInterval(timerInterval);
+
+  const usedSec = (150 * 60) - totalSeconds;
+  const um = String(Math.floor(usedSec / 60)).padStart(2, '0');
+  const us = String(usedSec % 60).padStart(2, '0');
+
+  let totalCorr = 0, totalWrg = 0, totalSkip = 0;
+  const tbody = document.getElementById('resTableBody');
+  tbody.innerHTML = '';
+
+  sectionsMeta.forEach(sec => {
+    let corr = 0, wrg = 0, skip = 0;
+    for (let i = sec.start; i <= sec.end; i++) {
+      const item = state[i];
+      if (item.userAns === null) skip++;
+      else if (item.userAns === item.ans) corr++;
+      else wrg++;
+    }
+    totalCorr += corr; totalWrg += wrg; totalSkip += skip;
+    tbody.innerHTML += `<tr>
+      <td><strong>${sec.name}</strong></td>
+      <td>30</td>
+      <td style="color:var(--green); font-weight:700;">${corr}</td>
+      <td style="color:var(--red); font-weight:700;">${wrg}</td>
+      <td>${skip}</td>
+      <td><strong>${corr} / 30</strong></td>
+    </tr>`;
+  });
+
+  const attempted = totalCorr + totalWrg;
+  const acc = attempted > 0 ? ((totalCorr / attempted) * 100).toFixed(1) : "0.0";
+  const name = document.getElementById('candNameInput').value.trim() || "परीक्षार्थी";
+
+  document.getElementById('resCandMeta').textContent = `अभ्यर्थी: ${name} | सही: ${totalCorr} | गलत: ${totalWrg} | अनुत्तरित: ${totalSkip}`;
+  document.getElementById('resScore').textContent = `${totalCorr} / 150`;
+  document.getElementById('resAcc').textContent = `${acc}%`;
+  document.getElementById('resTime').textContent = `${um}:${us}`;
+  document.getElementById('resStatus').textContent = totalCorr >= 90 ? "उत्तीर्ण (General 90+)" : (totalCorr >= 82 ? "उत्तीर्ण (Reserved 82+)" : "अभ्यास जारी रखें");
+  document.getElementById('resStatus').style.color = totalCorr >= 82 ? "var(--green)" : "var(--red)";
+
+  document.getElementById('cbtScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+  renderReviewList('all');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReview(mode, btn) {
+  document.querySelectorAll('.filter-row .sec-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderReviewList(mode);
+}
+
+function renderReviewList(mode) {
+  const wrap = document.getElementById('reviewListContainer');
+  let html = '';
+  state.forEach(q => {
+    const isCorr = q.userAns === q.ans;
+    const isSkip = q.userAns === null || q.userAns === -1;
+    if (mode === 'correct' && !isCorr) return;
+    if (mode === 'wrong' && (isCorr || isSkip)) return;
+    if (mode === 'skipped' && !isSkip) return;
+
+    const badge = isSkip
+      ? `<span style="background:#e2e8f0; color:#334155; padding:2px 8px; border-radius:5px; font-size:0.78rem; font-weight:700;">अनुत्तरित</span>`
+      : (isCorr
+          ? `<span style="background:#dcfce7; color:#15803d; padding:2px 8px; border-radius:5px; font-size:0.78rem; font-weight:700;">✔ सही (+1)</span>`
+          : `<span style="background:#fee2e2; color:#b91c1c; padding:2px 8px; border-radius:5px; font-size:0.78rem; font-weight:700;">✘ गलत (0)</span>`);
+
+    html += `<div class="sol-item">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+        <span style="font-size:0.8rem; font-weight:700; color:var(--primary);">प्रश्न ${q.id} | ${sectionsMeta[q.sec].name}</span>
+        ${badge}
+      </div>
+      <div style="font-weight:600; margin-bottom:8px; white-space:pre-line;">Q${q.id}. ${escapeHtml(q.hi)}</div>`;
+
+    if (q.table) html += q.table;
+
+    q.optsHi.forEach((opt, i) => {
+      let cls = 'sol-opt';
+      let tag = '';
+      if (i === q.ans) { cls += ' corr'; tag = ' ✅ (सही उत्तर)'; }
+      else if (q.userAns === i) { cls += ' wrg'; tag = ' ❌ (आपका उत्तर)'; }
+      html += `<div class="${cls}"><strong>(${i + 1})</strong> ${escapeHtml(opt)}${tag}</div>`;
+    });
+    html += `<div class="sol-opt" style="${q.userAns === -1 ? 'background:#e2e8f0;font-weight:700;' : ''}"><strong>(E)</strong> NOT ATTEMPTED${q.userAns === -1 ? ' — आपका चयन' : ''}</div>`;
+
+    html += `<div class="sol-exp"><strong>💡 व्याख्या:</strong> ${escapeHtml(q.exp)}</div></div>`;
+  });
+  wrap.innerHTML = html || '<p style="color:var(--muted); padding:10px;">इस श्रेणी में कोई प्रश्न नहीं है।</p>';
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+</script>
+<script>
+const MASTER_EXAM_ID='ctet_paper1_ata19_i_code_a';
+const MASTER_KEY=id=>'ctet_master_ata19i_'+id;
+let masterStudentName='',masterStudentId='',masterDeadline=null,masterSubmitted=false,masterStarted=false,masterSavedResult=null;
+function masterDateIST(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+function masterSave(){
+ if(!masterStudentId||!masterStarted)return;
+ try{localStorage.setItem(MASTER_KEY(masterStudentId),JSON.stringify({
+  examId:MASTER_EXAM_ID,name:masterStudentName,id:masterStudentId,
+  answers:state.map(q=>q.userAns),statuses:state.map(q=>q.status),currentIdx,
+  deadline:masterDeadline,submitted:masterSubmitted,result:masterSavedResult,savedAt:Date.now()
+ }));}catch(e){}
+}
+function masterRestore(){
+ try{
+  const d=JSON.parse(localStorage.getItem(MASTER_KEY(masterStudentId))||'null');
+  if(!d||d.examId!==MASTER_EXAM_ID||!Array.isArray(d.answers)||d.answers.length!==150)return null;
+  state.forEach((q,i)=>{q.userAns=d.answers[i]===null?null:Number(d.answers[i]);q.status=d.statuses?.[i]||'not-visited';});
+  currentIdx=Math.max(0,Math.min(149,Number(d.currentIdx)||0));
+  masterDeadline=Number(d.deadline)||null;masterSubmitted=!!d.submitted;masterSavedResult=d.result||null;
+  return d;
+ }catch(e){return null;}
+}
+function masterStartTest(mode='start'){
+ const name=(document.getElementById('candNameInput').value||'').trim();
+ const id=(document.getElementById('masterStudentId').value||'').trim().toUpperCase();
+ if(name.length<1||name.length>100){alert('कृपया विद्यार्थी का नाम भरें।');return;}
+ if(id.length<3||id.length>24){alert('Student ID 3 से 24 अक्षरों का होना चाहिए।');return;}
+ masterStudentName=name;masterStudentId=id;window.masterStudentName=name;window.masterStudentId=id;
+ document.getElementById('masterStudentId').value=id;
+ let saved=masterRestore();
+ const resume=(mode==='resume');
+ const restart=(mode==='restart');
+ if(resume&&!saved){alert('इस Student ID के लिए कोई saved attempt नहीं मिला। Start Test दबाएँ।');return;}
+ if(resume&&saved.submitted){alert('इस ID का टेस्ट पहले सबमिट हो चुका है। नया प्रयास शुरू करने के लिए Restart Test दबाएँ।');return;}
+ if(mode==='start'&&saved&&!saved.submitted){alert('इस ID का एक अधूरा टेस्ट सेव है। उसे जारी रखने के लिए Resume Test दबाएँ, या नया टेस्ट शुरू करने के लिए Restart Test दबाएँ।');return;}
+ // Restart deliberately creates a fresh attempt under the same Student ID.
+ // The submitted result remains in the daily ranking; only this ID's current progress is reset.
+ if(!resume){
+  state.forEach(q=>{q.userAns=null;q.status='not-visited';});
+  currentIdx=0;masterSubmitted=false;masterSavedResult=null;totalSeconds=9000;masterDeadline=Date.now()+9000000;
+ }else{
+  masterDeadline=masterDeadline||Date.now()+Math.max(0,totalSeconds)*1000;
+  totalSeconds=Math.max(0,Math.ceil((masterDeadline-Date.now())/1000));
+ }
+ masterStarted=true;
+ document.getElementById('candLabel').textContent=`अभ्यर्थी: ${name} | भाषा-I: हिन्दी, भाषा-II: संस्कृत | ID: ${id}`;
+ document.getElementById('startScreen').style.display='none';document.getElementById('cbtScreen').style.display='block';
+ if(masterDeadline<=Date.now()){masterFinalize();return;}
+ renderQuestion();masterSave();masterRunTimer();
+}
+function masterRunTimer(){
+ if(timerInterval)clearInterval(timerInterval);
+ const update=()=>{
+  totalSeconds=Math.max(0,Math.ceil((masterDeadline-Date.now())/1000));
+  const m=String(Math.floor(totalSeconds/60)).padStart(3,'0'),s=String(totalSeconds%60).padStart(2,'0');
+  document.getElementById('timerText').textContent=`${m}:${s}`;
+  if(totalSeconds<=0){clearInterval(timerInterval);masterFinalize();return;}
+  masterSave();
+ };
+ update();timerInterval=setInterval(update,1000);
+}
+const masterRenderOriginal=renderQuestion;
+renderQuestion=function(){masterRenderOriginal();masterSave();};
+const masterSelectOriginal=selectOption;
+selectOption=function(idx){masterSelectOriginal(idx);masterSave();};
+const masterSaveNextOriginal=saveAndNext;
+saveAndNext=function(){masterSaveNextOriginal();masterSave();};
+const masterReviewOriginal=markForReviewAndNext;
+markForReviewAndNext=function(){masterReviewOriginal();masterSave();};
+const masterClearOriginal=clearResponse;
+clearResponse=function(){masterClearOriginal();masterSave();};
+const masterPrevOriginal=prevQuestion;
+prevQuestion=function(){masterPrevOriginal();masterSave();};
+const masterSectionOriginal=goSection;
+goSection=function(i){masterSectionOriginal(i);masterSave();};
+const masterFinalizeOriginal=finalizeSubmit;
+function masterFinalize(){
+ if(masterSubmitted)return;
+ if(!masterStarted){alert('पहले Student ID भरकर टेस्ट शुरू करें।');return;}
+ clearInterval(timerInterval);
+ let correct=0,incorrect=0,unanswered=0;
+ state.forEach(q=>{if(q.userAns===null||q.userAns===-1)unanswered++;else if(q.userAns===q.ans)correct++;else incorrect++;});
+ const attempted=correct+incorrect,score=correct-incorrect/3,accuracy=attempted?correct/attempted*100:0;
+ masterSubmitted=true;masterSavedResult={correct,incorrect,unanswered,attempted,score,accuracy};
+ masterFinalizeOriginal();
+ document.getElementById('resScore').textContent=score.toFixed(2)+' / 150';
+ document.getElementById('resAcc').textContent=accuracy.toFixed(2)+'%';
+ document.getElementById('resCandMeta').textContent=`अभ्यर्थी: ${masterStudentName} | ID: ${masterStudentId} | सही: ${correct} | गलत: ${incorrect} | अनुत्तरित: ${unanswered} | Attempted: ${attempted}`;
+ const note=document.createElement('div');note.className='sol-exp';note.innerHTML=`<strong>Master CBT अंक:</strong> सही ${correct} • गलत ${incorrect} • अनुत्तरित ${unanswered} • Attempted ${attempted}<br><strong>Score:</strong> ${score.toFixed(2)} = सही − (गलत ÷ 3) | <strong>Accuracy:</strong> ${accuracy.toFixed(2)}%`;
+ document.getElementById('resultScreen').prepend(note);
+ masterSave();masterSaveLocalRanking(masterSavedResult);
+ if(window.masterSubmitFirebase)window.masterSubmitFirebase(masterSavedResult);
+}
+finalizeSubmit=masterFinalize;
+function masterSaveLocalRanking(result){
+ const key='ctet_ata19i_local_rank_'+masterDateIST();let rows=[];
+ try{rows=JSON.parse(localStorage.getItem(key)||'[]');}catch(e){}
+ const item={studentId:masterStudentId,studentName:masterStudentName,examId:MASTER_EXAM_ID,examDate:masterDateIST(),...result,timestamp:Date.now()};
+ const better=(a,b)=>a.score>b.score||(a.score===b.score&&(a.correct>b.correct||(a.correct===b.correct&&(a.incorrect<b.incorrect||(a.incorrect===b.incorrect&&a.accuracy>b.accuracy)))));
+ const i=rows.findIndex(x=>x.studentId===masterStudentId);if(i<0)rows.push(item);else if(better(item,rows[i]))rows[i]=item;
+ try{localStorage.setItem(key,JSON.stringify(rows));}catch(e){}
+}
+function masterRenderLocalRanking(){
+ const p=document.getElementById('masterRankingPanel');let rows=[];
+ try{rows=JSON.parse(localStorage.getItem('ctet_ata19i_local_rank_'+masterDateIST())||'[]');}catch(e){}
+ rows.sort((a,b)=>b.score-a.score||b.correct-a.correct||a.incorrect-b.incorrect||b.accuracy-a.accuracy);
+ const esc=x=>String(x??'').replace(/[&<>"]+/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ p.innerHTML='<div class="master-rank-heading"><h3 style="font-weight:800;margin-bottom:8px">Local Offline Backup (IST) — Global Ranking नहीं</h3><button type="button" class="master-rank-print noprint" onclick="masterPrintRanking()">🖨️ Backup Print / PDF</button></div><p>यह रिकॉर्ड केवल इस ब्राउज़र/डिवाइस पर उपलब्ध है। इसे साझा या आधिकारिक रैंकिंग न मानें। Global Daily Leaderboard देखने के लिए Firebase से कनेक्ट करें।</p>'+(rows.length?'<div style="overflow:auto"><table class="res-table"><thead><tr><th>Local क्रम</th><th>Name</th><th>ID</th><th>Score</th><th>Correct</th><th>Incorrect</th><th>Unanswered</th><th>Accuracy</th></tr></thead><tbody>'+rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.studentName)}</td><td>${esc(r.studentId)}</td><td>${Number(r.score).toFixed(2)}</td><td>${r.correct}</td><td>${r.incorrect}</td><td>${r.unanswered}</td><td>${Number(r.accuracy).toFixed(1)}%</td></tr>`).join('')+'</tbody></table></div>':'<p>इस डिवाइस पर कोई ऑफलाइन रिकॉर्ड सेव नहीं है।</p>');
+}
+
+function masterPrintRanking(){
+ const panel=document.getElementById('masterRankingPanel');
+ if(!panel||!panel.querySelector('table')){alert('पहले Ranking लोड करें।');return;}
+ const win=window.open('','_blank','width=1000,height=750');
+ if(!win){alert('Print window खुल नहीं सकी। कृपया pop-up अनुमति दें और फिर Print दबाएँ।');return;}
+ const heading=panel.querySelector('h3')?.textContent||'Daily Ranking';
+ const table=panel.querySelector('table').outerHTML;
+ win.document.open();win.document.write('<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>'+heading+'</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#111}h2{font-size:22px;margin:0 0 16px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #777;padding:8px;text-align:left}th{background:#e8edff;print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:A4 landscape;margin:12mm}</style></head><body><h2>'+heading.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</h2>'+table+'</body></html>');
+ win.document.close();win.focus();setTimeout(()=>{win.print();},300);
+}
+function masterToggleRanking(){
+ const p=document.getElementById('masterRankingPanel');p.style.display=p.style.display==='none'?'block':'none';
+ if(window.masterLoadRanking)window.masterLoadRanking();else masterRenderLocalRanking();
+}
+window.addEventListener('beforeunload',masterSave);
+document.getElementById('masterStudentId')?.addEventListener('input',e=>e.target.value=e.target.value.toUpperCase());
+
+
+</script>
+<script type="module">
+
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,signInAnonymously,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,collection,addDoc,doc,query,where,getDocs,runTransaction} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const FB_CONFIG={apiKey:'AIzaSyBXCieEZ4_6mx2aBqhb2v_4umsatliufgo',authDomain:'smart-study-portal-ranking.firebaseapp.com',projectId:'smart-study-portal-ranking',storageBucket:'smart-study-portal-ranking.firebasestorage.app',messagingSenderId:'440870532383',appId:'1:440870532383:web:b7e70ea886c7ff96d4ec2a',measurementId:'G-0F2WK3M0ZV'};
+let db,auth,uid=null,authReadyResolve;
+const authReady=new Promise(resolve=>{authReadyResolve=resolve;});
+const status=()=>document.getElementById('masterFirebaseStatus');
+const setStatus=x=>{if(status())status().textContent=x;};
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+try{
+ const app=initializeApp(FB_CONFIG);auth=getAuth(app);db=getFirestore(app);
+ onAuthStateChanged(auth,u=>{if(u){uid=u.uid;setStatus('Firebase Connected • Anonymous Authentication Successful');authReadyResolve(true);}});
+ signInAnonymously(auth).catch(e=>{setStatus('Firebase sign-in unavailable • Global ranking unavailable; local backup only');authReadyResolve(false);});
+}catch(e){setStatus('Firebase unavailable • Global ranking unavailable; local backup only');authReadyResolve(false);}
+function better(a,b){return a.score>b.score||(a.score===b.score&&(a.correct>b.correct||(a.correct===b.correct&&(a.incorrect<b.incorrect||(a.incorrect===b.incorrect&&a.accuracy>b.accuracy)))));}
+window.masterSubmitFirebase=async result=>{
+ if(!db||!uid||!window.masterStudentId){setStatus('Local backup saved • Firebase unavailable; result is not in global ranking');return;}
+ const examDate=today(),studentId=window.masterStudentId,studentName=window.masterStudentName;
+ const data={uid,studentId,studentName,examId:'ctet_paper1_ata19_i_code_a',examDate,score:result.score,correct:result.correct,incorrect:result.incorrect,unanswered:result.unanswered,attempted:result.attempted,accuracy:result.accuracy,totalQuestions:150,timestamp:Date.now()};
+ try{
+  await addDoc(collection(db,'exam_attempts'),data);
+  const ref=doc(db,'daily_leaderboard',`${studentId}_${examDate}_${data.examId}`);
+  await runTransaction(db,async tx=>{const snap=await tx.get(ref);if(!snap.exists())tx.set(ref,data);else if(snap.data().uid===uid&&better(data,snap.data()))tx.set(ref,data);});
+  setStatus('Submission Successful • Daily Ranking Updated');
+ }catch(e){setStatus('Firebase submission failed • परिणाम केवल इस डिवाइस के local backup में सुरक्षित है');}
+};
+window.masterLoadRanking=async()=>{
+ const p=document.getElementById('masterRankingPanel');p.innerHTML='<p>Firebase Global Ranking लोड हो रही है…</p>';
+ const signedIn=await authReady;
+ if(!db||!uid||!signedIn){setStatus('Firebase authentication unavailable • Global ranking नहीं लोड हुई');window.masterRenderLocalRanking();return;}
+ try{
+  const q=query(collection(db,'daily_leaderboard'),where('examId','==','ctet_paper1_ata19_i_code_a'),where('examDate','==',today()));
+  const snap=await getDocs(q),rows=[];snap.forEach(d=>rows.push(d.data()));
+  rows.sort((a,b)=>b.score-a.score||b.correct-a.correct||a.incorrect-b.incorrect||b.accuracy-a.accuracy);
+  p.innerHTML='<div class="master-rank-heading"><h3 style="font-weight:800;margin-bottom:8px">Firebase Global Daily Leaderboard (IST)</h3><button type="button" class="master-rank-print noprint" onclick="masterPrintRanking()">🖨️ Ranking Print / PDF</button></div><p>यह साझा रैंकिंग Firebase Firestore से लोड हुई है।</p>'+(rows.length?'<div style="overflow:auto"><table class="data-table"><thead><tr><th>Rank</th><th>Name</th><th>ID</th><th>Score</th><th>Correct</th><th>Incorrect</th><th>Unanswered</th><th>Accuracy</th></tr></thead><tbody>'+rows.map((r,i)=>`<tr><td>${i+1}</td><td>${String(r.studentName||'').replace(/[&<>"]+/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</td><td>${String(r.studentId||'').replace(/[&<>"]+/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</td><td>${Number(r.score).toFixed(2)}</td><td>${r.correct}</td><td>${r.incorrect}</td><td>${r.unanswered}</td><td>${Number(r.accuracy).toFixed(1)}%</td></tr>`).join('')+'</tbody></table></div>':'<p>आज अभी कोई Firebase leaderboard entry नहीं मिली।</p>');
+  setStatus('Firebase Ranking Loaded • Global Daily Leaderboard');
+ }catch(e){setStatus('Firebase ranking load failed • Local backup is not global ranking');window.masterRenderLocalRanking();}
+};
+
+</script>
+</body>
+</html>
