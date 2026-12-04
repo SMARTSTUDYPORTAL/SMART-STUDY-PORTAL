@@ -253,6 +253,12 @@
       <button class="btn-act btn-save" onclick="masterGoHome()">🏠 होमपेज पर जाएँ</button>
     </div>
 
+    <div id="masterFirebaseDiagnostic" role="alert" aria-live="assertive" style="display:none;border:2px solid #dc2626;background:#fff1f2;color:#7f1d1d;padding:14px;border-radius:12px;margin:12px 0;line-height:1.55;overflow-wrap:anywhere;">
+      <strong style="font-size:1rem;">Firebase Diagnostic</strong>
+      <div id="masterFirebaseDiagnosticBody" style="margin-top:6px;white-space:pre-wrap;"></div>
+      <button id="masterFirebaseRetryButton" type="button" style="display:none;margin-top:10px;padding:9px 14px;border:0;border-radius:8px;background:#b91c1c;color:white;font-weight:700;">↻ Retry Online Sync</button>
+    </div>
+
     <div class="kpi-row">
       <div class="kpi-box"><div class="big" id="resScore">0 / 150</div><div class="lbl">कुल प्राप्तांक</div></div>
       <div class="kpi-box"><div class="big" id="resAcc">0%</div><div class="lbl">सटीकता (Accuracy)</div></div>
@@ -965,7 +971,7 @@ async function masterFinalize(){
  masterSave();masterSaveLocalRanking(masterSavedResult);
  if(window.masterSubmitFirebase){
    const cloudOk=await window.masterSubmitFirebase(masterSavedResult);
-   if(!cloudOk){const rp=document.getElementById('masterRankingPanel');if(rp){rp.style.display='block';rp.scrollIntoView({behavior:'smooth',block:'start'});}alert('आपका परिणाम इस डिवाइस पर सुरक्षित है, लेकिन ऑनलाइन सबमिशन असफल हुआ।\nरैंकिंग पैनल में Firebase Error Code और Details देखें।');}
+   if(!cloudOk){const d=document.getElementById('masterFirebaseDiagnostic');if(d){d.style.display='block';d.scrollIntoView({behavior:'smooth',block:'center'});}alert('आपका परिणाम इस डिवाइस पर सुरक्षित है, लेकिन ऑनलाइन सबमिशन असफल हुआ।\nपरिणाम स्क्रीन पर Firebase Diagnostic देखें।');}
  }
 }
 finalizeSubmit=masterFinalize;
@@ -1013,6 +1019,17 @@ const FB_CONFIG={apiKey:'AIzaSyBXCieEZ4_6mx2aBqhb2v_4umsatliufgo',authDomain:'sm
 let db,auth,uid=null;
 const status=()=>document.getElementById('masterFirebaseStatus');
 const setStatus=x=>{if(status())status().textContent=x;};
+window.masterShowFirebaseError=(stage,err,retry=true)=>{
+ const box=document.getElementById('masterFirebaseDiagnostic');
+ const body=document.getElementById('masterFirebaseDiagnosticBody');
+ const btn=document.getElementById('masterFirebaseRetryButton');
+ if(!box||!body)return;
+ const code=String(err?.code||'unknown');
+ const message=String(err?.message||err||'कोई अतिरिक्त विवरण उपलब्ध नहीं है');
+ body.textContent='असफल चरण: '+stage+'\nError Code: '+code+'\nError Details: '+message+'\nसमय: '+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
+ box.style.display='block';
+ if(btn){btn.style.display=retry?'inline-block':'none';btn.onclick=()=>window.masterRetryPendingSync?.();}
+};
 const today=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v=Object.fromEntries(p.map(x=>[x.type,x.value]));return `${v.year}-${v.month}-${v.day}`;};
 try{
  const app=initializeApp(FB_CONFIG);auth=getAuth(app);db=getFirestore(app);
@@ -1078,8 +1095,8 @@ window.masterSubmitFirebase=async(result,queuedMeta=null)=>{
   setStatus('Online upload failed • '+failedStage+' • '+code);
   const pendingMeta={studentId,studentName,examDate,examId,attemptId,result};
   try{localStorage.setItem(pendingKey,JSON.stringify(pendingMeta));}catch(storageErr){}
-  const p=document.getElementById('masterRankingPanel');
-  if(p){p.style.display='block';p.insertAdjacentHTML('afterbegin',`<div style="border:2px solid #d9534f;background:#fff5f5;color:#7f1d1d;padding:12px;border-radius:10px;margin-bottom:12px"><strong>Firebase Submission Error</strong><br><b>Failed step:</b> ${failedStage}<br><b>Code:</b> ${code}<br><b>Details:</b> ${detail}<br><small>परिणाम इस डिवाइस पर सुरक्षित है; ऑनलाइन सेव की पुष्टि नहीं हुई। Retry Sync दबाकर फिर प्रयास करें।</small><br><button type="button" onclick="masterRetryPendingSync()" style="margin-top:8px;padding:8px 14px;border-radius:8px">↻ Retry Sync</button></div>`);}
+  window.masterShowFirebaseError?.(failedStage,{code,message:detail},true);
+  setStatus('Online upload failed • '+failedStage+' • '+code+' • Pending Sync محفوظ');
   return false;
  }
 };
@@ -1123,6 +1140,7 @@ window.masterLoadRanking=async()=>{
   const code=String(e?.code||'unknown');
   const detail=String(e?.message||e||'No error details').replace(/&/g,'&amp;').replace(/[<>]/g,c=>c==='<'?'&lt;':'&gt;').replace(/"/g,'&quot;');
   setStatus('Firebase ranking load failed • '+code);
+  window.masterShowFirebaseError?.('Daily Leaderboard read',{code,message:detail},false);
   window.masterRenderLocalRanking();
   p.insertAdjacentHTML('afterbegin',`<div style="border:2px solid #d9534f;background:#fff5f5;color:#7f1d1d;padding:12px;border-radius:10px;margin-bottom:12px"><strong>Global Ranking Error</strong><br><b>Code:</b> ${code}<br><b>Details:</b> ${detail}<br><small>यदि permission-denied है, तो Firestore Rules में signed-in users को daily_leaderboard पढ़ने की अनुमति आवश्यक है।</small></div>`);
  }
