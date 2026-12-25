@@ -147,7 +147,9 @@
     "आधुनिक भारत_राष्ट्रीय आंदोलन": [
       "1857 की क्रांति ( MODERN HISTORY)"
     ],
-    "Learning English_Phonics": [],
+    "Learning English_Phonics": [
+      "UNIT 1"
+    ],
     "Learning English_Children english": [],
     "CTET_CTET PAPER 1 PYQ": [
       "07 FEB 2026 PYQ",
@@ -606,6 +608,15 @@
         "title": "1857 की क्रांति",
         "content": "1857काविद्रोह.html",
         "fileName": ""
+      }
+    ],
+    "Learning English_Phonics_UNIT 1": [
+      {
+        "id": 1798206372778,
+        "type": "BookPDF",
+        "title": "Letter Sounds",
+        "content": "https://res.cloudinary.com/x3u1ykfe/image/upload/v1798206372/phiudxfwr03xe4uhwysg.pdf",
+        "fileName": "DocScanner 14 Dec 2026 17-51 compressesd.pdf"
       }
     ],
     "CTET_CTET PAPER 1 PYQ_07 FEB 2026 PYQ": [
